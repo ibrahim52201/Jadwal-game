@@ -1,0 +1,1426 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدول</title>
+  <meta name="title" content="جدول" />
+  <meta name="application-name" content="جدول" />
+  <meta property="og:title" content="جدول" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --accent: #22d3ee;
+      --accent2: #6366f1;
+      --accent3: #ec4899;
+      --logo-bg: #0c1428;
+      --logo-border: rgba(34, 211, 238, 0.55);
+      --logo-text: #f8fafc;
+      --logo-crown-1: #67e8f9;
+      --logo-crown-2: #22d3ee;
+      --logo-crown-3: #6366f1;
+    }
+
+    * {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 42%),
+        radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 44%),
+        radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--accent3) 12%, transparent), transparent 45%),
+        var(--bg-dark);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .dynamic-logo-btn {
+      background: var(--logo-bg);
+      border: 1.5px solid var(--logo-border);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 28%, transparent);
+      transition: all 0.22s ease;
+    }
+
+    .dynamic-logo-btn:hover {
+      box-shadow: 0 4px 22px color-mix(in srgb, var(--accent) 45%, transparent);
+      transform: translateY(-1px);
+    }
+
+    .dynamic-logo-text {
+      color: var(--logo-text);
+      text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .neon-card {
+      background: linear-gradient(145deg, rgba(16, 23, 45, 0.94), rgba(8, 12, 26, 0.97));
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .neon-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 16%, transparent);
+      transform: translateY(-2px);
+    }
+
+    .neon-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 32%, transparent);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .neon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .placeholder-faded::placeholder {
+      color: rgba(148, 163, 184, 0.42);
+    }
+
+    .glass-modal {
+      background: rgba(5, 8, 18, 0.86);
+      backdrop-filter: blur(10px);
+    }
+
+    .pop-in {
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Sleek Glassmorphic Strike Slots (Unused & Consumed) */
+    .x-slot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      transition: transform 0.2s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .x-slot-solo {
+      width: 34px;
+      height: 34px;
+    }
+
+    .x-slot-multi {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+    }
+
+    .x-slot-unused {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(6, 10, 22, 0.92));
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .x-slot-hit {
+      background: linear-gradient(135deg, rgba(255, 59, 92, 0.28), rgba(220, 20, 60, 0.14));
+      border: 1.5px solid #ff3b5c;
+      box-shadow: 0 0 14px rgba(255, 59, 92, 0.55), inset 0 1px 4px rgba(255, 255, 255, 0.18);
+    }
+
+    .x-slot-fresh {
+      animation: xStrikePop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .x-slot-fresh::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: inherit;
+      border: 2px solid #ff3b5c;
+      pointer-events: none;
+      animation: xShockwave 0.5s ease-out forwards;
+    }
+
+    @keyframes xStrikePop {
+      0% { transform: scale(0.7) rotate(0deg); filter: brightness(1.6); }
+      30% { transform: scale(1.45) rotate(-8deg); filter: brightness(1.35); }
+      62% { transform: scale(1.12) rotate(6deg); }
+      100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    }
+
+    @keyframes xShockwave {
+      0% { opacity: 0.95; transform: scale(0.95); }
+      100% { opacity: 0; transform: scale(1.85); }
+    }
+
+    @keyframes inputShakeRed {
+      0%, 100% { transform: translateX(0); border-color: #ff3b5c; box-shadow: 0 0 18px rgba(255, 59, 92, 0.55); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .input-shake-red {
+      animation: inputShakeRed 0.42s ease-in-out;
+    }
+
+    @keyframes mediumXPop {
+      0% { opacity: 0; transform: scale(0.5); }
+      28% { opacity: 1; transform: scale(1.1); }
+      65% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.06); }
+    }
+
+    @keyframes finalXBurst {
+      0% { opacity: 0; transform: scale(0.42); }
+      20% { opacity: 1; transform: scale(1.18); }
+      38% { transform: scale(0.95) translateX(-9px); }
+      54% { transform: scale(1.04) translateX(9px); }
+      72% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.14); }
+    }
+
+    @keyframes xStrokeDraw {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes finalRingExpand {
+      0% { opacity: 0.9; transform: scale(0.75); }
+      100% { opacity: 0; transform: scale(1.95); }
+    }
+
+    .medium-x-animate {
+      animation: mediumXPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .final-x-animate {
+      animation: finalXBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .x-draw-line-1 {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: xStrokeDraw 0.18s ease-out forwards;
+    }
+
+    .x-draw-line-2 {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: xStrokeDraw 0.18s ease-out 0.1s forwards;
+    }
+
+    .final-ring-1 {
+      animation: finalRingExpand 0.65s ease-out forwards;
+    }
+
+    .final-ring-2 {
+      animation: finalRingExpand 0.78s ease-out 0.14s forwards;
+    }
+
+    @keyframes floatScoreUp {
+      0% { opacity: 0; transform: translateY(10px) scale(0.75); }
+      25% { opacity: 1; transform: translateY(-6px) scale(1.12); }
+      100% { opacity: 0; transform: translateY(-54px) scale(0.95); }
+    }
+
+    .floating-score-badge {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      animation: floatScoreUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 80%, transparent);
+    }
+
+    @keyframes scorePillPulse {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent); transform: scale(1); }
+      45% { box-shadow: 0 0 22px 4px color-mix(in srgb, var(--accent) 55%, transparent); transform: scale(1.06); }
+      100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+    }
+
+    .score-pill-pulse {
+      animation: scorePillPulse 0.45s ease-out;
+    }
+
+    @keyframes achievePop {
+      0% { opacity: 0; transform: scale(0.75) translateY(20px); }
+      60% { opacity: 1; transform: scale(1.04) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .achieve-card {
+      animation: achievePop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .full-title {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      word-break: break-word;
+      line-height: 1.5;
+      height: auto;
+    }
+
+    .top10-list-card {
+      height: auto;
+      min-height: 72px;
+      overflow: visible;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #080c18; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ==================== HEADER (SINGLE HORIZONTAL LINE) ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060913]/92 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-nowrap items-center justify-between gap-2 overflow-x-auto px-3 py-2 sm:px-6">
+      <!-- Dynamic Logo + "جدول" (Opens 3-Mode Guide) -->
+      <button type="button" data-action="open-modal" data-modal="guideModal" aria-label="دليل جدول" title="دليل جدول" class="dynamic-logo-btn flex shrink-0 items-center gap-2 rounded-2xl px-2.5 py-1.5">
+        <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-black/25 border border-white/10">
+          <svg class="h-4 w-5" viewBox="0 0 36 22" fill="none">
+            <defs>
+              <linearGradient id="dynCrownGrad" x1="0" y1="0" x2="36" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color:var(--logo-crown-1)" />
+                <stop offset="50%" style="stop-color:var(--logo-crown-2)" />
+                <stop offset="100%" style="stop-color:var(--logo-crown-3)" />
+              </linearGradient>
+            </defs>
+            <path d="M4 17L2 6L10.5 11.5L18 3L25.5 11.5L34 6L32 17H4Z" fill="url(#dynCrownGrad)" stroke="var(--logo-text)" stroke-opacity="0.7" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="2" cy="5" r="2" fill="var(--logo-crown-1)" />
+            <circle cx="18" cy="2.5" r="2.2" fill="var(--logo-text)" />
+            <circle cx="34" cy="5" r="2" fill="var(--logo-crown-1)" />
+            <rect x="4" y="17.5" width="28" height="3" rx="1.5" fill="var(--logo-crown-2)" />
+          </svg>
+        </span>
+        <span class="dynamic-logo-text text-base font-black tracking-tight sm:text-lg">جدول</span>
+      </button>
+
+      <!-- Icon-Only Controls -->
+      <div class="flex shrink-0 flex-nowrap items-center gap-2">
+        <!-- Coins Pill -->
+        <button type="button" data-action="open-modal" data-modal="shopModal" class="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border border-amber-400/40 bg-amber-500/10 px-3 text-sm font-extrabold text-amber-300 hover:bg-amber-500/20 transition" aria-label="الكوينز" title="الكوينز">
+          <svg class="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="10" fill="#F59E0B" />
+            <circle cx="12" cy="12" r="7.5" fill="#FDE68A" opacity="0.35" />
+            <path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          </svg>
+          <span id="coinsDisplay">10</span>
+        </button>
+
+        <!-- Sound Toggle (Icon Only) -->
+        <button type="button" id="soundToggleBtn" data-action="toggle-sound" aria-label="الصوت" title="الصوت" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-slate-700 bg-slate-900/95 text-cyan-200 hover:border-cyan-400/60 transition"></button>
+
+        <!-- Shop Button (Icon Only) -->
+        <button type="button" data-action="open-modal" data-modal="shopModal" aria-label="المتجر" title="المتجر" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-fuchsia-400/40 bg-fuchsia-500/15 text-fuchsia-200 hover:bg-fuchsia-500/25 transition">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+            <path d="M2 3h3l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.4-1.1L21.5 7H6" />
+          </svg>
+        </button>
+
+        <!-- Profile Button (Circular Avatar Only) -->
+        <button type="button" data-action="open-modal" data-modal="profileModal" aria-label="الملف الشخصي" title="الملف الشخصي" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 bg-slate-900/95 transition overflow-hidden" style="border-color: var(--accent);">
+          <span id="headerAvatar" class="flex h-full w-full items-center justify-center"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 z-[90] hidden -translate-x-1/2 rounded-2xl border border-cyan-400/40 bg-slate-950/95 px-5 py-2.5 text-sm font-extrabold text-white shadow-2xl"></div>
+
+  <!-- ==================== CENTER ANIMATED NEON SVG X OVERLAY ==================== -->
+  <div id="bigRedXOverlay" class="pointer-events-none fixed inset-0 z-[75] hidden flex-col items-center justify-center gap-3 bg-rose-950/20 backdrop-blur-[2px]">
+    <div id="bigRedXIcon" class="relative flex h-28 w-28 items-center justify-center rounded-3xl border-2 border-[#ff3b5c]/80 bg-slate-950/88 shadow-[0_0_45px_rgba(255,59,92,0.55)]">
+      <span id="bigRedXRing1" class="hidden pointer-events-none absolute inset-0 rounded-3xl border-2 border-[#ff3b5c]"></span>
+      <span id="bigRedXRing2" class="hidden pointer-events-none absolute inset-0 rounded-3xl border-2 border-rose-300/80"></span>
+      <svg id="bigRedXSvg" class="h-16 w-16" viewBox="0 0 24 24" fill="none" style="filter: drop-shadow(0 0 12px rgba(255, 59, 92, 0.92));">
+        <line id="bigXLine1" x1="5.5" y1="5.5" x2="18.5" y2="18.5" stroke="#ff4d6d" stroke-width="2.9" stroke-linecap="round" />
+        <line id="bigXLine2" x1="18.5" y1="5.5" x2="5.5" y2="18.5" stroke="#ff4d6d" stroke-width="2.9" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div id="bigRedXLabel" class="hidden rounded-2xl border border-[#ff3b5c]/60 bg-slate-950/90 px-4 py-1.5 text-sm font-black text-rose-200 shadow-[0_0_20px_rgba(255,59,92,0.4)]"></div>
+  </div>
+
+  <!-- ==================== 100% SILENT ACHIEVEMENT OVERLAY ==================== -->
+  <div id="masterAchievementOverlay" data-action="dismiss-achievement" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 cursor-pointer">
+    <div class="achieve-card relative w-full max-w-md rounded-[2rem] border-2 border-amber-300/80 bg-gradient-to-b from-[#1a1306] via-[#0c1021] to-[#130d05] p-8 text-center space-y-4 shadow-[0_0_60px_rgba(251,191,36,0.4)]">
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-300/70 bg-amber-500/20 text-4xl">👑</div>
+      <h2 class="text-3xl font-black text-amber-300">👑 مختم الجدول 👑</h2>
+      <p class="text-sm sm:text-base font-bold leading-relaxed text-amber-100/90">إنجاز أسطوري! لقد امتلكت كل شيء في لعبة جدول بنجاح</p>
+      <div class="pt-1 text-[11px] font-bold text-slate-400">اضغط في أي مكان للإغلاق</div>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-6xl px-3 py-5 sm:px-6">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="homeView" class="space-y-5">
+      <!-- Welcome + Mode Selector + Dynamic Mode Description -->
+      <div class="neon-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm sm:text-base font-bold leading-relaxed text-slate-100">
+            مرحباً بك في <span class="font-black" style="color: var(--accent);">جدول</span> — عالم التحديات، الترتيب، والجمعات!
+          </p>
+          <span id="homeMasterBadge" class="hidden shrink-0 rounded-full border border-amber-300/60 bg-amber-500/20 px-3 py-1 text-xs font-black text-amber-200">👑 مختم الجدول</span>
+        </div>
+
+        <!-- Mode Selector Bar (STRICTLY ONE HORIZONTAL LINE) -->
+        <div class="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto pt-1">
+          <div class="flex shrink-0 flex-nowrap items-center gap-1.5 rounded-2xl border border-slate-800 bg-slate-950/80 p-1">
+            <button type="button" id="homeSoloBtn" data-action="set-play-mode" data-mode="solo" class="whitespace-nowrap rounded-xl border border-cyan-400/40 bg-cyan-500/20 px-3.5 py-1.5 text-xs font-extrabold text-cyan-200 transition">فردي</button>
+            <button type="button" id="homeMultiLocalBtn" data-action="set-play-mode" data-mode="multi-local" class="whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-slate-400 hover:text-white transition">جماعي</button>
+            <button type="button" id="homeMultiOnlineBtn" data-action="set-play-mode" data-mode="multi-online" class="whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-slate-400 hover:text-white transition">طور الأونلاين</button>
+          </div>
+          <button type="button" id="homeCopyInviteBtn" data-action="copy-invite" class="hidden shrink-0 whitespace-nowrap rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-3 py-1.5 text-xs font-extrabold text-cyan-200">نسخ رابط الغرفة</button>
+        </div>
+
+        <!-- Dynamic Mode Description Box -->
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-950/70 px-4 py-3">
+          <div class="flex items-center gap-2 text-xs font-black" style="color: var(--accent);">
+            <span id="modeDescIcon">🎯</span>
+            <span id="modeDescTitle">الطور الفردي</span>
+          </div>
+          <p id="modeDescText" class="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-slate-300">
+            اختبر معلوماتك لوحدك وحطّم أرقامك القياسية في قوائم التوب 10 والأطوار المختلفة.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sleek Compact Guide Banner -->
+      <button type="button" data-action="open-modal" data-modal="guideModal" class="neon-card group flex w-full items-center justify-between gap-3 rounded-2xl border border-cyan-500/25 bg-slate-900/75 px-4 py-3 text-right transition hover:border-cyan-400/55">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-500/15 text-base">📖</span>
+          <div class="min-w-0">
+            <div class="text-sm font-black text-white group-hover:text-cyan-200 transition">📖 دليل جدول</div>
+            <div class="text-xs font-semibold text-slate-400">كيف تلعب الأطوار؟</div>
+          </div>
+        </div>
+        <span class="shrink-0 text-xs font-extrabold text-cyan-300">عرض ←</span>
+      </button>
+
+      <!-- Main Sections Grid (NO numeric counts, NO "مجاني" label) -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <button type="button" data-action="open-section" data-section="games" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-3xl">🎮</div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-cyan-300 transition">توب 10 ألعاب الفيديو</h2>
+            <p class="mt-1 text-xs text-slate-400">قوائم ألعاب بمصادر موثّقة • فردي وجماعي • حظ عشوائي</p>
+          </div>
+        </button>
+
+        <button type="button" data-action="open-section" data-section="anime" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-purple-400/30 bg-purple-500/10 text-3xl">⚔️</div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-purple-300 transition">توب 10 الأنمي</h2>
+            <p class="mt-1 text-xs text-slate-400">قوائم أنمي بمصادر موثّقة • فردي وجماعي • حظ عشوائي</p>
+          </div>
+        </button>
+
+        <button type="button" data-action="open-outsider" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-3xl">🕵️</div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-emerald-300 transition">مين برا السالفة</h2>
+            <p class="mt-1 text-xs text-slate-400">حتى 15 لاعباً • نقاش وتصويت • فرصة الإمبوستر</p>
+          </div>
+        </button>
+
+        <button type="button" data-action="open-trivia" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/10 text-3xl">🧠</div>
+            <span id="triviaBadge" class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-xs font-extrabold text-amber-300">
+              <span class="line-through text-slate-400 ml-1">30</span> 20 🪙
+            </span>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-amber-300 transition">أسئلة متنوعة</h2>
+            <p class="mt-1 text-xs text-slate-400">كرة القدم • السياحة • التاريخ • معلومات عامة</p>
+          </div>
+        </button>
+
+        <button type="button" data-action="open-series" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-pink-400/30 bg-pink-500/10 text-3xl">🎬</div>
+            <span id="seriesBadge" class="rounded-xl border border-pink-400/40 bg-pink-500/15 px-2.5 py-1 text-xs font-extrabold text-pink-300">15 🪙</span>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-pink-300 transition">توب 10 المسلسلات</h2>
+            <p class="mt-1 text-xs text-slate-400">مسلسلات وشخصيات بمصادر IMDb و Rotten Tomatoes</p>
+          </div>
+        </button>
+
+        <div class="neon-card flex flex-col justify-between rounded-3xl p-5 text-right opacity-75 cursor-not-allowed">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-700 bg-slate-800/70 text-3xl">💡</div>
+            <span class="rounded-xl border border-slate-600 bg-slate-800 px-3 py-1 text-xs font-extrabold text-slate-300">قريباً</span>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-slate-300">أفهمني</h2>
+            <p class="mt-1 text-xs text-slate-500">طور جديد قادم قريباً</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Small Bottom Feedback Button -->
+      <div class="pt-2 text-center">
+        <button type="button" data-action="open-modal" data-modal="feedbackModal" class="inline-flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900/75 px-4 py-2 text-xs font-bold text-slate-400 hover:border-cyan-400/40 hover:text-cyan-200 transition">
+          <span>✉️</span>
+          <span>إضافاتكم وملاحظاتكم</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TOP 10 LISTS VIEW ==================== -->
+    <section id="listsView" class="hidden space-y-5">
+      <div class="flex flex-nowrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" data-action="go-home" class="rounded-2xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-200 hover:border-cyan-400 transition">← رجوع</button>
+          <h2 id="listsSectionTitle" class="text-lg sm:text-2xl font-black text-white"></h2>
+        </div>
+        <span id="listsModeBadge" class="rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-bold text-cyan-300">الوضع: فردي</span>
+      </div>
+
+      <!-- Full-Width Featured Random Luck Button -->
+      <button type="button" data-action="random-luck" class="neon-btn group flex w-full items-center justify-between gap-3 rounded-3xl px-5 py-4 text-right text-slate-950 shadow-lg">
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-950/20 text-2xl transition-transform group-hover:rotate-12">🎲</span>
+          <div>
+            <div class="text-base sm:text-lg font-black">الحظ العشوائي</div>
+            <div class="text-xs font-bold text-slate-900/80">اختر قائمة توب 10 عشوائية وابدأ التحدي فوراً</div>
+          </div>
+        </div>
+        <span class="shrink-0 rounded-2xl bg-slate-950/20 px-3.5 py-1.5 text-xs font-black">ابدأ ←</span>
+      </button>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-cyan-500/25 bg-cyan-950/20 p-3">
+        <button type="button" id="filterAllBtn" data-action="set-list-filter" data-filter="all" class="rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-3 py-1.5 text-xs font-extrabold text-cyan-200">الكل</button>
+        <button type="button" id="filterOpenBtn" data-action="set-list-filter" data-filter="open" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-extrabold text-slate-300">المفتوحة</button>
+        <button type="button" id="filterShopBtn" data-action="set-list-filter" data-filter="shop" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-extrabold text-slate-300">قوائم المتجر</button>
+      </div>
+
+      <!-- Lists Grid -->
+      <div id="listsGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+    </section>
+
+    <!-- ==================== TOP 10 GAMEPLAY VIEW ==================== -->
+    <section id="top10GameView" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <button type="button" data-action="back-to-lists" class="shrink-0 rounded-2xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-200 hover:border-cyan-400 transition">← القوائم</button>
+          <span id="activeListEmoji" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-700 bg-slate-900 text-xl">🎮</span>
+          <div class="flex-1">
+            <h2 id="activeListTitle" class="full-title text-base sm:text-xl font-black text-white"></h2>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-400">
+              <span id="activeSourceBadge" class="text-amber-300"></span>
+              <span>•</span>
+              <span id="activeTurnInfo" class="text-cyan-300"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div id="xMarksContainer" class="flex items-center gap-1.5"></div>
+          <div id="roundScorePill" class="rounded-2xl border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-1.5 text-sm font-black text-cyan-200">
+            <span id="roundScoreDisplay">0</span> نقطة
+          </div>
+        </div>
+      </div>
+
+      <!-- Multiplayer Scoreboard -->
+      <div id="multiScoreboard" class="hidden gap-3 rounded-2xl border border-purple-500/30 bg-slate-900/75 p-3"></div>
+
+      <!-- Input Form -->
+      <form id="guessForm" class="flex flex-col gap-2.5 sm:flex-row">
+        <input id="guessInput" type="text" autocomplete="off" placeholder="اكتب هنا..." class="placeholder-faded flex-1 rounded-2xl border border-slate-700 bg-slate-900/95 px-4 py-3.5 text-base font-bold text-white outline-none focus:border-cyan-400 transition" />
+        <button type="submit" class="neon-btn rounded-2xl px-7 py-3.5 text-base font-black text-slate-950">تأكيد</button>
+        <button type="button" data-action="reveal-list" class="rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3.5 text-sm font-bold text-slate-300 hover:border-amber-400 hover:text-amber-200 transition">كشف القائمة</button>
+      </form>
+
+      <!-- 10 Ranked Slots -->
+      <div id="slotsContainer" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+
+      <!-- Round Summary -->
+      <div id="roundSummaryCard" class="hidden rounded-3xl border border-emerald-400/40 bg-emerald-950/25 p-5 text-center space-y-3">
+        <h3 id="summaryTitle" class="text-2xl font-black text-emerald-300"></h3>
+        <p id="summaryDetails" class="text-sm text-slate-200"></p>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+          <button type="button" data-action="restart-top10" class="neon-btn rounded-2xl px-5 py-2.5 text-sm font-black text-slate-950">إعادة المحاولة</button>
+          <button type="button" data-action="random-luck" class="rounded-2xl border border-cyan-400/50 bg-cyan-500/20 px-5 py-2.5 text-sm font-black text-cyan-200 hover:bg-cyan-500/30 transition">🎲 جولة عشوائية أخرى</button>
+          <button type="button" data-action="back-to-lists" class="rounded-2xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-bold text-white">اختيار قائمة أخرى</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MIN BARA AL SALFA VIEW ==================== -->
+    <section id="outsiderView" class="hidden space-y-5">
+      <div class="flex flex-nowrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" data-action="go-home" class="rounded-2xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-200 hover:border-cyan-400 transition">← رجوع</button>
+          <h2 class="text-lg sm:text-2xl font-black text-white">مين برا السالفة</h2>
+        </div>
+        <div class="flex shrink-0 items-center gap-1.5">
+          <button type="button" id="outLocalBtn" data-action="set-outsider-mode" data-mode="local" class="rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-3 py-1.5 text-xs font-extrabold text-cyan-200">نفس الجهاز</button>
+          <button type="button" id="outOnlineBtn" data-action="set-outsider-mode" data-mode="online" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-extrabold text-slate-300">أونلاين</button>
+        </div>
+      </div>
+
+      <!-- Setup -->
+      <div id="outsiderSetup" class="neon-card rounded-3xl p-5 space-y-5">
+        <div id="outsiderOnlineBox" class="hidden rounded-2xl border border-cyan-500/35 bg-cyan-950/25 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="text-cyan-200">رمز الغرفة: <strong id="outsiderRoomCode" class="text-white"></strong></span>
+          <button type="button" data-action="copy-outsider-link" class="rounded-xl bg-cyan-400 px-3.5 py-1.5 font-black text-slate-950">نسخ الرابط</button>
+        </div>
+
+        <div>
+          <label class="block text-sm font-extrabold text-slate-200 mb-2">اختر التصنيف</label>
+          <div id="outsiderCategoriesGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-extrabold text-slate-200">أسماء اللاعبين (من 3 إلى 15 لاعباً)</label>
+            <button type="button" data-action="add-player" class="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-emerald-300 hover:bg-emerald-500/25">+ إضافة لاعب</button>
+          </div>
+          <div id="playersInputsList" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+        </div>
+
+        <button type="button" data-action="start-outsider" class="neon-btn w-full rounded-2xl py-3.5 text-base font-black text-slate-950">ابدأ اللعبة</button>
+      </div>
+
+      <!-- Role Reveal (2-Step Single Button Flow) -->
+      <div id="outsiderReveal" class="hidden neon-card rounded-3xl p-6 text-center space-y-5">
+        <!-- Step 1: Pass Phone -->
+        <div id="revealPassStep" class="space-y-5">
+          <p class="text-sm font-bold text-slate-400">📱 مرّر الجوال إلى:</p>
+          <h3 id="revealPlayerName" class="text-3xl font-black text-cyan-300"></h3>
+          <p class="text-xs text-slate-400">تأكد أن لا أحد غيرك ينظر إلى الشاشة ثم اضغط التالي</p>
+          <button type="button" data-action="outsider-reveal-next" class="neon-btn w-full max-w-xs rounded-2xl px-8 py-3.5 text-base font-black text-slate-950">التالي</button>
+        </div>
+
+        <!-- Step 2: Secret Role -->
+        <div id="revealSecretStep" class="hidden space-y-5">
+          <div class="mx-auto max-w-md rounded-3xl border border-slate-700 bg-slate-950/85 p-6 space-y-3">
+            <div id="revealRoleBadge" class="text-2xl font-black"></div>
+            <div id="revealWordText" class="text-xl font-black text-cyan-200"></div>
+            <p id="revealHintText" class="text-xs sm:text-sm font-semibold leading-relaxed text-slate-300"></p>
+          </div>
+          <button type="button" data-action="outsider-reveal-next" class="neon-btn w-full max-w-xs rounded-2xl px-8 py-3.5 text-base font-black text-slate-950">التالي</button>
+        </div>
+      </div>
+
+      <!-- Discussion -->
+      <div id="outsiderDiscuss" class="hidden neon-card rounded-3xl p-6 text-center space-y-5">
+        <span id="qaRoundBadge" class="inline-block rounded-full border border-purple-400/40 bg-purple-500/15 px-4 py-1 text-xs font-extrabold text-purple-200">
+          اللفة الأولى: سؤال 1 من 3
+        </span>
+        <h3 id="qaPromptText" class="text-2xl sm:text-3xl font-black text-white"></h3>
+        <p id="qaVoteHint" class="text-xs text-slate-400">يفتح التصويت بعد أن يسأل ويُسأل الجميع</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-1">
+          <button type="button" id="nextQaBtn" data-action="advance-qa" class="rounded-2xl border border-cyan-400/50 bg-cyan-500/20 px-6 py-3 text-sm font-black text-cyan-200 hover:bg-cyan-500/30 transition">السؤال التالي</button>
+          <button type="button" id="startVoteBtn" data-action="start-outsider-vote" disabled class="neon-btn rounded-2xl px-7 py-3 text-sm font-black text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed">ابدأ التصويت 🗳️</button>
+        </div>
+      </div>
+
+      <!-- Voting -->
+      <div id="outsiderVote" class="hidden neon-card rounded-3xl p-6 space-y-5">
+        <div class="text-center">
+          <h3 class="text-2xl font-black text-white">التصويت</h3>
+          <p id="voterPrompt" class="mt-1 text-sm font-bold text-cyan-300"></p>
+        </div>
+        <div id="voteCandidatesGrid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+      </div>
+
+      <!-- Imposter Last-Chance Guess -->
+      <div id="outsiderBonus" class="hidden neon-card rounded-3xl p-6 space-y-5">
+        <div class="text-center space-y-1">
+          <span class="rounded-full bg-rose-500/20 border border-rose-400/40 px-3 py-1 text-xs font-extrabold text-rose-300">فرصة الإمبوستر</span>
+          <h3 class="text-2xl font-black text-white">اختر الكلمة الصحيحة من بين 10 خيارات</h3>
+          <p id="voteResultSummary" class="text-sm text-slate-300"></p>
+        </div>
+        <div id="bonusChoicesGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-5"></div>
+        <div class="text-center">
+          <button type="button" data-action="confirm-bonus" class="neon-btn rounded-2xl px-10 py-3 text-base font-black text-slate-950">تم</button>
+        </div>
+      </div>
+
+      <!-- Outsider Summary -->
+      <div id="outsiderEnd" class="hidden neon-card rounded-3xl p-6 text-center space-y-4">
+        <h3 id="outsiderEndTitle" class="text-2xl font-black text-emerald-300"></h3>
+        <p id="outsiderEndDesc" class="text-sm text-slate-200"></p>
+        <div id="outsiderScoresList" class="mx-auto max-w-md space-y-2 text-right"></div>
+        <button type="button" data-action="reset-outsider" class="neon-btn rounded-2xl px-7 py-3 text-sm font-black text-slate-950">جولة جديدة</button>
+      </div>
+    </section>
+
+    <!-- ==================== TRIVIA VIEW ==================== -->
+    <section id="triviaView" class="hidden space-y-5">
+      <div class="flex items-center gap-3">
+        <button type="button" data-action="go-home" class="rounded-2xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm font-bold text-slate-200 hover:border-cyan-400 transition">← رجوع</button>
+        <h2 class="text-2xl font-black text-white">أسئلة متنوعة</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <button type="button" data-action="start-trivia" data-topic="football" class="neon-card rounded-3xl p-5 text-right">
+          <div class="text-3xl">⚽</div>
+          <h3 class="mt-3 text-base sm:text-lg font-black text-white">كرة القدم</h3>
+        </button>
+        <button type="button" data-action="start-trivia" data-topic="tourism" class="neon-card rounded-3xl p-5 text-right">
+          <div class="text-3xl">🗺️</div>
+          <h3 class="mt-3 text-base sm:text-lg font-black text-white">السياحة</h3>
+        </button>
+        <button type="button" data-action="start-trivia" data-topic="history" class="neon-card rounded-3xl p-5 text-right">
+          <div class="text-3xl">🏛️</div>
+          <h3 class="mt-3 text-base sm:text-lg font-black text-white">التاريخ</h3>
+        </button>
+        <button type="button" data-action="start-trivia" data-topic="general" class="neon-card rounded-3xl p-5 text-right">
+          <div class="text-3xl">🌍</div>
+          <h3 class="mt-3 text-base sm:text-lg font-black text-white">معلومات عامة</h3>
+        </button>
+      </div>
+
+      <div id="triviaCard" class="hidden neon-card rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold text-amber-300">
+          <span id="triviaProgress">سؤال 1</span>
+          <span>النقاط: <span id="triviaScore">0</span></span>
+        </div>
+        <h3 id="triviaQuestion" class="text-xl font-black text-white"></h3>
+        <div id="triviaOptions" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PROFILE MODAL ==================== -->
+  <div id="profileModal" class="glass-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="pop-in w-full max-w-lg rounded-3xl border border-cyan-400/35 bg-[#0b1021] p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h3 class="text-xl font-black text-white">الملف الشخصي</h3>
+          <span id="profileMasterBadge" class="hidden rounded-full border border-amber-300/60 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-black text-amber-200">👑 مختم الجدول</span>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="profileModal" class="rounded-xl bg-slate-800 px-3 py-1 text-sm font-bold text-slate-300">✕</button>
+      </div>
+
+      <div class="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+        <div id="modalAvatarPreview" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 overflow-hidden" style="border-color: var(--accent);"></div>
+        <div class="flex-1 space-y-1.5">
+          <label class="block text-xs font-bold text-slate-400">الاسم</label>
+          <input id="profileNameInput" type="text" placeholder="لاعب جدول" class="placeholder-faded w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-bold text-white outline-none focus:border-cyan-400" />
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-extrabold text-slate-300">اختر صورة الملف الشخصي أو الوسام</div>
+        <div id="profileAvatarsGrid" class="grid grid-cols-5 gap-2"></div>
+      </div>
+
+      <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-extrabold text-cyan-300">تسجيل حساب بالبريد الإلكتروني</span>
+          <span id="profileEmailBadge" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] font-bold text-slate-300">وضع ضيف</span>
+        </div>
+        <p class="text-[11px] text-amber-300/90">🎁 مكافأة لمرة واحدة: احصل على <strong>+5 كوينز</strong> عند حفظ البريد وكلمة المرور.</p>
+        <input id="authEmailInput" type="email" placeholder="البريد الإلكتروني" class="placeholder-faded w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-400" />
+        <input id="authPasswordInput" type="password" placeholder="كلمة المرور (4 أحرف فأكثر)" class="placeholder-faded w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-400" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-action="register-account" class="rounded-xl border border-cyan-400/50 bg-cyan-500/20 py-2 text-xs font-extrabold text-cyan-200 hover:bg-cyan-500/30 transition">إنشاء حساب</button>
+          <button type="button" data-action="login-account" class="rounded-xl border border-slate-700 bg-slate-800 py-2 text-xs font-extrabold text-slate-200 hover:bg-slate-700 transition">تسجيل الدخول</button>
+        </div>
+      </div>
+
+      <button type="button" data-action="save-profile" class="neon-btn w-full rounded-2xl py-3 text-sm font-black text-slate-950">حفظ التغييرات</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHOP MODAL ==================== -->
+  <div id="shopModal" class="glass-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="pop-in w-full max-w-2xl rounded-3xl border border-fuchsia-400/40 bg-[#0b1021] p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xl font-black text-white">متجر جدول</h3>
+          <p class="text-xs text-slate-400">رصيدك الحالي: <strong id="shopCoinsText" class="text-amber-300">10</strong> 🪙</p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="shopModal" class="rounded-xl bg-slate-800 px-3 py-1 text-sm font-bold text-slate-300 hover:text-white">✕</button>
+      </div>
+
+      <div class="rounded-2xl border border-amber-400/35 bg-amber-950/20 p-3 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span class="text-amber-200">تقدم إنجاز «مختم الجدول»</span>
+          <span id="completionProgressText" class="text-amber-300">0 / 0 (0%)</span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950">
+          <div id="completionProgressBar" class="h-full rounded-full bg-gradient-to-l from-amber-300 via-yellow-500 to-fuchsia-500 transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-1">
+        <button type="button" id="shopTabThemes" data-action="set-shop-tab" data-tab="themes" class="flex-1 whitespace-nowrap rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/50 px-3 py-2 text-xs font-extrabold text-fuchsia-200">ثيمات نيون</button>
+        <button type="button" id="shopTabLists" data-action="set-shop-tab" data-tab="lists" class="flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-extrabold text-slate-400 hover:text-white">قوائم حصرية</button>
+        <button type="button" id="shopTabOutsider" data-action="set-shop-tab" data-tab="outsider" class="flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-extrabold text-slate-400 hover:text-white">تصنيفات برا السالفة</button>
+        <button type="button" id="shopTabAvatars" data-action="set-shop-tab" data-tab="avatars" class="flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-extrabold text-slate-400 hover:text-white">صور وأوسمة</button>
+      </div>
+
+      <div id="shopTabContent" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MULTIPLAYER SETUP MODAL (TOP 10) ==================== -->
+  <div id="multiSetupModal" class="glass-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="pop-in w-full max-w-md rounded-3xl border border-purple-400/40 bg-[#0b1021] p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-white">إعداد الطور الجماعي</h3>
+          <p id="multiSetupListName" class="text-xs font-bold text-cyan-300 mt-0.5"></p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="multiSetupModal" class="rounded-xl bg-slate-800 px-3 py-1 text-sm font-bold text-slate-300">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="multiCount2Btn" data-action="set-multi-count" data-count="2" class="rounded-2xl border border-cyan-400/60 bg-cyan-500/20 p-3 text-center transition">
+          <div class="text-base font-black text-white">لاعبان</div>
+        </button>
+        <button type="button" id="multiCount3Btn" data-action="set-multi-count" data-count="3" class="rounded-2xl border border-slate-700 bg-slate-900 p-3 text-center transition">
+          <div class="text-base font-black text-white">3 لاعبين</div>
+        </button>
+      </div>
+      <div id="multiPlayerNameInputs" class="space-y-2"></div>
+      <button type="button" data-action="confirm-multi-start" class="neon-btn w-full rounded-2xl py-3 text-sm font-black text-slate-950">ابدأ التحدي</button>
+    </div>
+  </div>
+
+  <!-- ==================== 3-MODE GUIDE MODAL ==================== -->
+  <div id="guideModal" class="glass-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="pop-in w-full max-w-lg rounded-3xl border border-cyan-400/40 bg-[#0b1021] p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-2xl border border-cyan-400/40 bg-cyan-500/15 text-lg">📖</span>
+          <h3 class="text-xl font-black text-white">دليل جدول</h3>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="guideModal" class="rounded-xl bg-slate-800 px-3 py-1 text-sm font-bold text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div class="rounded-2xl border border-cyan-500/30 bg-cyan-950/20 p-4 space-y-1.5">
+          <div class="text-sm font-black text-cyan-300">🏆 1) توب 10 (الألعاب، الأنمي، المسلسلات)</div>
+          <p class="text-xs leading-relaxed text-slate-300">
+            خمّن الأسماء الـ 10 بالعربية أو الإنجليزية مع نظام مطابقة ذكي يتجاوز الأخطاء الإملائية. النقاط معكوسة حسب الصعوبة: المركز العاشر <strong class="text-amber-300">500 نقطة</strong> نزولاً إلى المركز الأول <strong class="text-amber-300">100 نقطة</strong>!
+          </p>
+        </div>
+        <div class="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-4 space-y-1.5">
+          <div class="text-sm font-black text-emerald-300">🕵️ 2) مين برا السالفة</div>
+          <p class="text-xs leading-relaxed text-slate-300">
+            لعبة جمعات حتى 15 لاعباً: الجميع يعرف الكلمة السرية إلا شخصاً واحداً (الإمبوستر) يحاول التمويه أثناء الأسئلة والتصويت، ثم يحصل على فرصة أخيرة لاختيار الكلمة من بين 10 خيارات.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-4 space-y-1.5">
+          <div class="text-sm font-black text-amber-300">🧠 3) أسئلة متنوعة</div>
+          <p class="text-xs leading-relaxed text-slate-300">
+            اختبر معلوماتك في كرة القدم، السياحة، التاريخ، والمعلومات العامة واجمع النقاط والكوينز.
+          </p>
+        </div>
+      </div>
+      <button type="button" data-action="close-modal" data-modal="guideModal" class="neon-btn w-full rounded-2xl py-2.5 text-sm font-black text-slate-950">فهمت</button>
+    </div>
+  </div>
+
+  <!-- ==================== FEEDBACK MODAL ==================== -->
+  <div id="feedbackModal" class="glass-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="pop-in w-full max-w-md rounded-3xl border border-slate-700 bg-[#0b1021] p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-white">إضافاتكم وملاحظاتكم</h3>
+        <button type="button" data-action="close-modal" data-modal="feedbackModal" class="rounded-xl bg-slate-800 px-3 py-1 text-sm font-bold text-slate-300">✕</button>
+      </div>
+      <p class="text-xs leading-relaxed text-slate-400">شاركنا اقتراحاتك أو افتح رابط Google Forms المخصص لإرسالها مباشرة.</p>
+      <input id="googleFormUrlInput" type="url" placeholder="رابط Google Forms (اختياري)" class="placeholder-faded w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-cyan-200 outline-none focus:border-cyan-400" />
+      <a id="googleFormLink" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/10 py-2 text-xs font-extrabold text-cyan-200 hover:bg-cyan-500/20 transition">
+        <span>فتح نموذج Google Forms</span>
+        <span>↗</span>
+      </a>
+      <textarea id="feedbackText" rows="4" placeholder="اكتب هنا..." class="placeholder-faded w-full rounded-2xl border border-slate-700 bg-slate-950 p-3 text-sm text-white outline-none focus:border-cyan-400"></textarea>
+      <button type="button" data-action="submit-feedback" class="neon-btn w-full rounded-2xl py-3 text-sm font-black text-slate-950">إرسال الملاحظة</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. DRY NON-MUSICAL AUDIO (WEB AUDIO API — FIRST-TAP UNLOCK)
+         ============================================================ */
+      let audioCtx = null;
+      let audioBufferUnlocked = false;
+
+      const SPEAKER_ON_SVG = '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      const SPEAKER_OFF_SVG = '<svg class="h-5 w-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (!audioCtx) return null;
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          if (!audioBufferUnlocked) {
+            const silentBuffer = audioCtx.createBuffer(1, 1, 22050);
+            const src = audioCtx.createBufferSource();
+            src.buffer = silentBuffer;
+            src.connect(audioCtx.destination);
+            src.start(0);
+            audioBufferUnlocked = true;
+          }
+        } catch (_) {}
+        return audioCtx;
+      }
+
+      ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'click'].forEach(function (evt) {
+        window.addEventListener(evt, unlockAudio, { capture: true, passive: true });
+      });
+
+      function renderSfx(type) {
+        if (!audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          if (type === 'click') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(560, now);
+            gain.gain.setValueAtTime(0.055, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.028);
+          } else if (type === 'correct') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(980, now);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.095);
+          } else if (type === 'wrong') {
+            [0, 0.11].forEach(function (offset) {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(125, now + offset);
+              gain.gain.setValueAtTime(0.1, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.09);
+              osc.connect(gain).connect(audioCtx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.095);
+            });
+          } else if (type === 'win') {
+            [0, 0.09, 0.18].forEach(function (offset, i) {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(1020 + i * 70, now + offset);
+              gain.gain.setValueAtTime(0.11, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.075);
+              osc.connect(gain).connect(audioCtx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.08);
+            });
+          }
+        } catch (_) {}
+      }
+
+      function playSfx(type) {
+        if (!state.soundEnabled) return;
+        try {
+          const ctx = unlockAudio();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') {
+            ctx.resume().then(function () { renderSfx(type); }).catch(function () {});
+          } else {
+            renderSfx(type);
+          }
+        } catch (_) {}
+      }
+
+      function playClickSfx() { playSfx('click'); }
+      function playCorrectSfx() { playSfx('correct'); }
+      function playWrongSfx() { playSfx('wrong'); }
+      function playFullWinSfx() { playSfx('win'); }
+
+      /* ============================================================
+         2. TOP 10 DATA (85 GAMES, 85 ANIME, 70 SERIES)
+         ============================================================ */
+      function mkList(id, title, emoji, source, price, shopOnly, rawItems) {
+        return {
+          id: id,
+          title: title,
+          emoji: emoji,
+          source: source,
+          price: price,
+          shopOnly: shopOnly,
+          items: rawItems.map(function (entry) {
+            const parts = entry.split('|');
+            return { name: parts[0], aliases: parts };
+          })
+        };
+      }
+
+      const CORE_GAMES_TOP = [
+        mkList('g1', 'أفضل 10 شخصيات في عالم الألعاب', '🎮', 'IGN', 0, false, [
+          'آرثر مورغان|Arthur Morgan|ارثر مورقان|ارثر|arthur',
+          'كريتوس|Kratos|كراتوس',
+          'جيرالت|Geralt|جيرالت من ريفيا',
+          'ماستر شيف|Master Chief',
+          'ليون كينيدي|Leon Kennedy|ليون|leon',
+          'إلي|Ellie|الي',
+          'جويل|Joel',
+          'ناثان دريك|Nathan Drake|نيثن دريك|نيثين|نيت دريك|نيتريك|دريك|natedrake',
+          'سوليد سنيك|Solid Snake|سنيك',
+          'ماريو|Mario'
+        ]),
+        mkList('g2', 'أفضل 10 ألعاب في التاريخ', '🏆', 'Metacritic', 0, false, [
+          'زيلدا أوكارينا أوف تايم|Ocarina of Time|زيلدا',
+          'ريد ديد ردمبشن 2|Red Dead Redemption 2|ريد ديد|ريديد|ريدمشن|RDR2',
+          'ذا ويتشر 3|The Witcher 3|ويتشر 3|ويتشر',
+          'إلدن رينغ|Elden Ring|الدن رينق',
+          'قراند 5|GTA V|GTA 5|قراند',
+          'زيلدا نفس البرية|Breath of the Wild',
+          'بالدورز غيت 3|Baldurs Gate 3|BG3',
+          'بورتال 2|Portal 2',
+          'ميتال غير سوليد 3|Metal Gear Solid 3',
+          'غاد أوف وور|God of War|قود اوف وار'
+        ]),
+        mkList('g3', 'أفضل 10 شخصيات في ريزدنت إيفل', '🧟', 'IGN', 0, false, [
+          'ليون كينيدي|Leon Kennedy|ليون',
+          'جيل فالنتاين|Jill Valentine|جيل',
+          'كلير ريدفيلد|Claire Redfield|كلير',
+          'كريس ريدفيلد|Chris Redfield|كريس',
+          'ألبرت ويسكر|Albert Wesker|ويسكر',
+          'إيدا وونغ|Ada Wong|ايدا',
+          'إيثان وينترز|Ethan Winters|ايثان',
+          'ريبيكا تشامبرز|Rebecca Chambers|ريبيكا',
+          'باري بورتون|Barry Burton|باري',
+          'كارلوس أوليفييرا|Carlos Oliveira|كارلوس'
+        ]),
+        mkList('g4', 'أفضل 10 شخصيات في ريد ديد', '🤠', 'IGN', 0, false, [
+          'آرثر مورغان|Arthur Morgan|ارثر',
+          'جون مارستون|John Marston|جون',
+          'داتش فان دير ليند|Dutch|داتش',
+          'سادي أدلر|Sadie Adler|سادي',
+          'تشارلز سميث|Charles Smith|تشارلز',
+          'هوسيا ماثيوز|Hosea|هوسيا',
+          'أبيغيل مارستون|Abigail|ابيغيل',
+          'جاك مارستون|Jack Marston|جاك',
+          'بيل ويليامسون|Bill Williamson|بيل',
+          'مايكا بيل|Micah Bell|مايكا'
+        ]),
+        mkList('g5', 'ألعاب الفائزة بجائزة لعبة السنة', '🏅', 'The Game Awards', 0, false, [
+          'إلدن رينغ|Elden Ring', 'بالدورز غيت 3|Baldurs Gate 3', 'أسترو بوت|Astro Bot', 'إت تيكس تو|It Takes Two', 'ذا لاست أوف أس 2|The Last of Us Part 2',
+          'سيكيرو|Sekiro', 'غاد أوف وور|God of War', 'زيلدا نفس البرية|Breath of the Wild', 'أوفرواتش|Overwatch', 'ذا ويتشر 3|The Witcher 3'
+        ]),
+        mkList('g6', 'أفضل 10 ألعاب إندي', '💎', 'Metacritic', 0, false, [
+          'هولو نايت|Hollow Knight', 'سيلست|Celeste', 'هاديس|Hades', 'ستاردو فالي|Stardew Valley', 'أندرتيل|Undertale',
+          'ديد سيلز|Dead Cells', 'أوتر وايلدز|Outer Wilds', 'كاب هيد|Cuphead', 'بولاترو|Balatro', 'فامباير سرفايفرز|Vampire Survivors'
+        ]),
+        mkList('g7', 'أفضل 10 ألعاب عالم مفتوح', '🗺️', 'IGN', 0, false, [
+          'ريد ديد ردمبشن 2|RDR2|ريد ديد', 'زيلدا نفس البرية|Breath of the Wild', 'ذا ويتشر 3|The Witcher 3', 'إلدن رينغ|Elden Ring', 'قراند 5|GTA 5',
+          'سكايرم|Skyrim', 'غوست أوف تسوشيما|Ghost of Tsushima', 'سايبربانك 2077|Cyberpunk 2077', 'سبايدرمان|Spider-Man', 'هورايزون زيرو دون|Horizon'
+        ]),
+        mkList('g8', 'أفضل 10 ألعاب سولز', '⚔️', 'IGN', 0, false, [
+          'إلدن رينغ|Elden Ring', 'بلودبورن|Bloodborne', 'دارك سولز 3|Dark Souls 3', 'سيكيرو|Sekiro', 'دارك سولز 1|Dark Souls',
+          'ديمونز سولز|Demons Souls', 'لايز أوف بي|Lies of P', 'نيوه 2|Nioh 2', 'دارك سولز 2|Dark Souls 2', 'لوردز أوف ذا فولن|Lords of the Fallen'
+        ]),
+        mkList('g9', 'أفضل 10 ألعاب رعب', '👻', 'Metacritic', 0, false, [
+          'ريزدنت إيفل 2|Resident Evil 2|RE2', 'سايلنت هيل 2|Silent Hill 2', 'ريزدنت إيفل 4|Resident Evil 4|RE4', 'أوت لاست|Outlast', 'ديد سبيس|Dead Space',
+          'أمنيجيا|Amnesia', 'إلين أيزوليشن|Alien Isolation', 'ريزدنت إيفل 7|Resident Evil 7|RE7', 'ألان ويك 2|Alan Wake 2', 'فيزموفوبيا|Phasmophobia'
+        ]),
+        mkList('g10', 'أفضل 10 ألعاب أكشن ومغامرات', '🧗', 'IGN', 0, false, [
+          'غاد أوف وور|God of War', 'ذا لاست أوف أس|The Last of Us', 'أنشارتد 4|Uncharted 4', 'باتمان أركام سيتي|Arkham City', 'زيلدا دموع المملكة|Tears of the Kingdom',
+          'غوست أوف تسوشيما|Ghost of Tsushima', 'سبايدرمان 2|Spider-Man 2', 'تومب رايدر|Tomb Raider', 'ديفل ماي كراي 5|DMC 5', 'بليغ تيل|A Plague Tale'
+        ])
+      ];
+
+      const MINECRAFT_LISTS = [
+        mkList('g_mc1', 'أفضل 10 وحوش في ماين كرافت', '🟩', 'IGN', 0, false, [
+          'كريبر|Creeper|الكريبر', 'إندرمان|Enderman|اندرمان', 'إندر دراجون|Ender Dragon|التنين', 'الواردن|Warden|واردن', 'الوذر|Wither|وذر|ويذر',
+          'الهيكل العظمي|Skeleton|سكيليتون', 'الزومبي|Zombie|زومبي', 'القاست|Ghast|غاست', 'البليز|Blaze|بليز', 'السلايم|Slime|سلايم'
+        ]),
+        mkList('g_mc2', 'أفضل 10 عناصر وأدوات في ماين كرافت', '⛏️', 'IGN', 0, false, [
+          'دايموند|Diamond|الماس|ألماس', 'نذرايت|Netherite|نيذرايت', 'إيليترا|Elytra|ايليترا', 'توتم الخلود|Totem of Undying|توتم', 'تي إن تي|TNT',
+          'ريدستون|Redstone|ريد ستون', 'التفاحة الذهبية|Golden Apple|قولدن ابل', 'بيكون|Beacon', 'ترايدنت|Trident', 'إندر بيرل|Ender Pearl|اندر بيرل'
+        ])
+      ];
+
+      const EXTRA_GAME_TOPICS = [
+        ['أفضل 10 ألعاب تصويب', '🎯', 'Metacritic', ['هاف لايف 2|Half-Life 2', 'هالو 3|Halo 3', 'كاونتر سترايك 2|CS2', 'دوم إترنال|Doom Eternal', 'بايوشوك|BioShock', 'كود 4|COD 4', 'تيتان فال 2|Titanfall 2', 'فالورانت|Valorant', 'أبيكس ليجندز|Apex Legends', 'أوفرواتش|Overwatch']],
+        ['أفضل 10 ألعاب RPG', '🧙', 'IGN', ['ذا ويتشر 3|The Witcher 3', 'بالدورز غيت 3|Baldurs Gate 3', 'بيرسونا 5|Persona 5', 'فاينل فانتسي 7|FF7', 'ماس إفكت 2|Mass Effect 2', 'سكايرم|Skyrim', 'كرونو تريغر|Chrono Trigger', 'إلدن رينغ|Elden Ring', 'فول أوت نيو فيغاس|Fallout New Vegas', 'دراجون كويست 11|Dragon Quest 11']],
+        ['أفضل 10 ألعاب سباقات', '🏎️', 'Metacritic', ['فورزا هورايزون 5|Forza Horizon 5', 'ماريو كارت 8|Mario Kart 8', 'غران توريزمو 7|Gran Turismo 7', 'نيد فور سبيد موست وانتد|NFS Most Wanted', 'كراش تيم ريسينغ|CTR', 'بيرن أوت بارادايس|Burnout Paradise', 'إف 1|F1', 'أسيتو كورسا|Assetto Corsa', 'ديرت رالي|Dirt Rally', 'ميدنايت كلوب|Midnight Club']],
+        ['أفضل 10 ألعاب بلاتفورم', '🍄', 'Metacritic', ['سوبر ماريو أوديسي|Super Mario Odyssey', 'سوبر ماريو غالاكسي|Super Mario Galaxy', 'سيلست|Celeste', 'كراش بانديكوت|Crash Bandicoot', 'أسترو بوت|Astro Bot', 'رايمان ليجندز|Rayman Legends', 'دونكي كونغ|Donkey Kong', 'سونيك مينيا|Sonic Mania', 'سبايرو|Spyro', 'راتشت آند كلانك|Ratchet and Clank']],
+        ['أفضل 10 زعماء في الألعاب', '👹', 'IGN', ['مالينيا|Malenia', 'إيشين|Isshin', 'سيفيروث|Sephiroth', 'أرتورياس|Artorias', 'ليدي ماريا|Lady Maria', 'فيرجل|Vergil', 'باوزر|Bowser', 'نيميسيس|Nemesis', 'غلادوس|GLaDOS', 'جانوندورف|Ganondorf']],
+        ['أفضل 10 ألعاب بلايستيشن', '🕹️', 'Metacritic', ['ذا لاست أوف أس|The Last of Us', 'غاد أوف وور|God of War', 'بلودبورن|Bloodborne', 'أنشارتد 4|Uncharted 4', 'غوست أوف تسوشيما|Ghost of Tsushima', 'سبايدرمان|Spider-Man', 'شادو أوف ذا كولوسس|Shadow of the Colossus', 'أسترو بوت|Astro Bot', 'هورايزون|Horizon', 'ريتيرنال|Returnal']],
+        ['أفضل 10 ألعاب نينتندو', '⭐', 'Metacritic', ['زيلدا نفس البرية|Breath of the Wild', 'أوكارينا أوف تايم|Ocarina of Time', 'ماريو أوديسي|Mario Odyssey', 'ماريو غالاكسي|Mario Galaxy', 'سوبر سماش بروس|Super Smash Bros', 'ماريو كارت 8|Mario Kart 8', 'ميترويد برايم|Metroid Prime', 'أنيمال كروسينغ|Animal Crossing', 'زيلدا دموع المملكة|Tears of the Kingdom', 'بوكيمون هارت غولد|Pokemon HeartGold']],
+        ['أفضل 10 ألعاب Co-op', '🤝', 'IGN', ['إت تيكس تو|It Takes Two', 'بورتال 2|Portal 2', 'أو واي أوت|A Way Out', 'ليفت 4 ديد 2|Left 4 Dead 2', 'أوفر كوكد 2|Overcooked 2', 'هيل دايفرز 2|Helldivers 2', 'ديب روك غالاكتيك|Deep Rock Galactic', 'بالدورز غيت 3|Baldurs Gate 3', 'مونستر هنتر وورلد|Monster Hunter World', 'بورديرلاندز 2|Borderlands 2']],
+        ['أفضل 10 ألعاب بقاء', '🏕️', 'IGN', ['ماينكرافت|Minecraft', 'سبنوتيكا|Subnautica', 'راست|Rust', 'ذا فورست|The Forest', 'أرك|ARK', 'تيراريا|Terraria', 'دونت ستارف|Dont Starve', 'فالهايم|Valheim', 'ذا لونغ دارك|The Long Dark', 'غرين هيل|Green Hell']],
+        ['أفضل 10 ألعاب قتال', '🥊', 'IGN', ['ستريت فايتر 6|Street Fighter 6', 'تيكن 8|Tekken 8', 'سوبر سماش بروس|Super Smash Bros', 'مورتال كومبات 11|Mortal Kombat 11', 'دراغون بول فايترز|Dragon Ball FighterZ', 'غيلتي غير سترايف|Guilty Gear Strive', 'تيكن 3|Tekken 3', 'ستريت فايتر 2|Street Fighter 2', 'سول كاليبور|Soulcalibur', 'إن جاستس 2|Injustice 2']]
+      ];
+
+      function buildGamesLists() {
+        const free = CORE_GAMES_TOP.slice();
+        let idx = 11;
+        while (free.length < 29) {
+          const tpl = EXTRA_GAME_TOPICS[(idx - 11) % EXTRA_GAME_TOPICS.length];
+          const suffix = idx > 20 ? ' (الجزء ' + (Math.floor((idx - 11) / 10) + 1) + ')' : '';
+          free.push(mkList('g' + idx, tpl[0] + suffix, tpl[1], tpl[2], 0, false, tpl[3]));
+          idx++;
+        }
+        // Place the 2 Minecraft lists right in the MIDDLE (around position 30)
+        free.push(MINECRAFT_LISTS[0], MINECRAFT_LISTS[1]);
+        while (free.length < 65) {
+          const tpl = EXTRA_GAME_TOPICS[(idx - 11) % EXTRA_GAME_TOPICS.length];
+          const suffix = ' — تحدي ' + idx;
+          free.push(mkList('g' + idx, tpl[0] + suffix, tpl[1], tpl[2], 0, false, tpl[3]));
+          idx++;
+        }
+        const shop = [];
+        for (let s = 1; s <= 20; s++) {
+          const tpl = EXTRA_GAME_TOPICS[(s - 1) % EXTRA_GAME_TOPICS.length];
+          const price = 5 + (s % 3); // 5-7 coins
+          shop.push(mkList('gs' + s, tpl[0] + ' — نسخة المتجر ' + s, tpl[1], tpl[2], price, true, tpl[3]));
+        }
+        return free.concat(shop); // 65 + 20 = 85
+      }
+
+      const CORE_ANIME_TOP = [
+        mkList('a1', 'أفضل 10 أنميات في التاريخ', '⚔️', 'MyAnimeList', 0, false, [
+          'فول ميتال ألكميست|FMAB|Fullmetal Alchemist', 'فريرين|Frieren', 'شتاينز غيت|Steins Gate', 'هجوم العمالقة|Attack on Titan', 'القناص|Hunter x Hunter',
+          'ون بيس|One Piece', 'غينتاما|Gintama', 'مونستر|Monster', 'كود غياس|Code Geass', 'مذكرة الموت|Death Note'
+        ]),
+        mkList('a2', 'أفضل 10 أنميات شونين', '⚡', 'MyAnimeList', 0, false, [
+          'ون بيس|One Piece', 'القناص|Hunter x Hunter', 'ناروتو|Naruto', 'دراغون بول|Dragon Ball', 'هجوم العمالقة|Attack on Titan',
+          'فول ميتال ألكميست|FMAB', 'بليتش|Bleach', 'جوجوتسو كايسن|Jujutsu Kaisen', 'قاتل الشياطين|Demon Slayer', 'هايكيو|Haikyuu'
+        ]),
+        mkList('a3', 'أفضل 10 أشرار في الأنمي', '😈', 'IGN', 0, false, [
+          'يوهان ليبرت|Johan Liebert', 'آيزن|Aizen', 'ميرويم|Meruem', 'مادارا|Madara', 'فريزا|Frieza',
+          'غريفيث|Griffith', 'دوفلامينغو|Doflamingo', 'سوكونا|Sukuna', 'أسكيلاد|Askeladd', 'هيسوكا|Hisoka'
+        ]),
+        mkList('a4', 'أفضل 10 شخصيات في القناص', '🎯', 'AniList', 0, false, [
+          'كيلوا|Killua', 'هيسوكا|Hisoka', 'كورابيكا|Kurapika', 'غون|Gon', 'ميرويم|Meruem',
+          'كرولو|Chrollo', 'نيتيرو|Netero', 'جينغ|Ging', 'ليوريو|Leorio', 'إيلومي|Illumi'
+        ]),
+        mkList('a5', 'أفضل 10 قتالات في الأنمي', '💥', 'IGN', 0, false, [
+          'ناروتو ضد ساسكي|Naruto vs Sasuke', 'غوكو ضد فريزا|Goku vs Frieza', 'ليفاي ضد العملاق القرد|Levi vs Beast Titan', 'نيتيرو ضد ميرويم|Netero vs Meruem', 'لوفي ضد كايدو|Luffy vs Kaido',
+          'روك لي ضد غارا|Rock Lee vs Gaara', 'تينغن ضد غيوتارو|Tengen vs Gyutaro', 'إيتشيغو ضد أولكيورا|Ichigo vs Ulquiorra', 'غوجو ضد توجي|Gojo vs Toji', 'سايتاما ضد بوروس|Saitama vs Boros'
+        ])
+      ];
+
+      const BIG3_ANIME_MIDDLE = [
+        mkList('a_db', 'أفضل 10 شخصيات في دراغون بول', '🐉', 'MyAnimeList', 0, false, [
+          'غوكو|Goku|جوكو|قوكو|كاكاروت|Kakarot', 'فيجيتا|Vegeta|فيجتا', 'غوهان|Gohan|قوهان', 'بيكولو|Piccolo', 'ترانكس|Trunks',
+          'فريزا|Frieza|فريزر', 'سيل|Cell', 'ماجين بو|Majin Buu|بو', 'بيروس|Beerus', 'برولي|Broly'
+        ]),
+        mkList('a_naruto', 'أفضل 10 شخصيات في ناروتو', '🍥', 'MyAnimeList', 0, false, [
+          'ناروتو أوزوماكي|Naruto|ناروتو', 'ساسكي أوتشيها|Sasuke|ساسكي|ساسوكي', 'كاكاشي هاتاكي|Kakashi|كاكاشي', 'إيتاتشي أوتشيها|Itachi|ايتاتشي', 'ميناتو ناميكازي|Minato|ميناتو',
+          'جيرايا|Jiraiya', 'مادارا أوتشيها|Madara|مادارا', 'غارا|Gaara|قارا', 'باين|Pain|ناغاتو|Nagato', 'روك لي|Rock Lee'
+        ]),
+        mkList('a_op', 'أفضل 10 شخصيات في ون بيس', '🏴‍☠️', 'MyAnimeList', 0, false, [
+          'مونكي دي لوفي|Luffy|لوفي', 'رورونوا زورو|Zoro|زورو', 'سانجي|Sanji', 'شانكس|Shanks', 'ترافالغار لاو|Law|لاو',
+          'بورتغاس دي إيس|Ace|ايس', 'نامي|Nami', 'تشوبر|Chopper', 'نيكو روبين|Robin|روبين', 'اللحية البيضاء|Whitebeard|وايت بيرد'
+        ])
+      ];
+
+      const EXTRA_ANIME_TOPICS = [
+        ['أفضل 10 أنميات سينين', '🌑', 'MyAnimeList', ['مونستر|Monster', 'فينلاند ساغا|Vinland Saga', 'بيرسيرك|Berserk', 'كينغدوم|Kingdom', 'كاغويا ساما|Kaguya-sama', 'ون بانش مان|One Punch Man', 'موشيشي|Mushishi', 'بلوتو|Pluto', 'بونغو ستراي دوغز|Bungo Stray Dogs', 'طوكيو غول|Tokyo Ghoul']],
+        ['أفضل 10 أنميات رياضة', '🏐', 'AniList', ['هايكيو|Haikyuu', 'هاجيمي نو إيبو|Hajime no Ippo', 'سلام دانك|Slam Dunk', 'بلو لوك|Blue Lock', 'كوروكو نو باسكت|Kuroko no Basket', 'كابتن ماجد|Captain Tsubasa', 'آشيتا نو جو|Ashita no Joe', 'إينازوما إليفن|Inazuma Eleven', 'أو أشي|Ao Ashi', 'يوري أون آيس|Yuri on Ice']],
+        ['أفضل 10 أنميات غموض وتحقيق', '🔍', 'MyAnimeList', ['مذكرة الموت|Death Note', 'مونستر|Monster', 'المحقق كونان|Detective Conan', 'إيراسد|Erased', 'أود تاكسي|Odd Taxi', 'هيوكا|Hyouka', 'شتاينز غيت|Steins Gate', 'ذا بروميسد نيفرلاند|Promised Neverland', 'أنيذر|Another', 'بلوتو|Pluto']],
+        ['أفضل 10 أفلام أنمي', '🎞️', 'IMDb', ['المخطوفة|Spirited Away', 'يور نيم|Your Name', 'قبر اليراعات|Grave of the Fireflies', 'أميرة مونوونوكي|Princess Mononoke', 'القلعة المتحركة|Howls Moving Castle', 'صوت صامت|A Silent Voice', 'أكيرا|Akira', 'سوزومي|Suzume', 'بيرفكت بلو|Perfect Blue', 'أريد أن آكل بنكرياسك|I Want to Eat Your Pancreas']],
+        ['أفضل 10 شخصيات جوجوتسو كايسن', '🤞', 'AniList', ['غوجو|Gojo', 'سوكونا|Sukuna', 'يوجي|Yuji', 'توجي|Toji', 'ميغومي|Megumi', 'يوتا|Yuta', 'نانامي|Nanami', 'غيتو|Geto', 'تودو|Todo', 'ماحيتو|Mahito']],
+        ['أفضل 10 شخصيات قاتل الشياطين', '👹', 'AniList', ['تانجيرو|Tanjiro', 'رينغوكو|Rengoku', 'غيو|Giyu', 'زينيتسو|Zenitsu', 'إينوسكي|Inosuke', 'تينغن|Tengen', 'أكازا|Akaza', 'موزان|Muzan', 'مويتشيرو|Muichiro', 'سانيمي|Sanemi']],
+        ['أفضل 10 شخصيات بليتش', '🗡️', 'AniList', ['إيتشيغو|Ichigo', 'آيزن|Aizen', 'أوراهارا|Urahara', 'كينباتشي|Kenpachi', 'بياكويا|Byakuya', 'توشيرو|Toshiro', 'أولكيورا|Ulquiorra', 'غريمجو|Grimmjow', 'ياماموتو|Yamamoto', 'شونسي|Shunsui']],
+        ['أفضل 10 معلمين في الأنمي', '🎓', 'AniList', ['كاكاشي|Kakashi', 'جيرايا|Jiraiya', 'غوجو|Gojo', 'أول مايت|All Might', 'كورو سينسي|Koro-sensei', 'رايلي|Rayleigh', 'أوراهارا|Urahara', 'روي موستانغ|Roy Mustang', 'ريغن|Reigen', 'ماستر روشي|Master Roshi']]
+      ];
+
+      function buildAnimeLists() {
+        const free = CORE_ANIME_TOP.slice();
+        let idx = 6;
+        while (free.length < 29) {
+          const tpl = EXTRA_ANIME_TOPICS[(idx - 6) % EXTRA_ANIME_TOPICS.length];
+          const suffix = idx > 13 ? ' — تحدي ' + idx : '';
+          free.push(mkList('a' + idx, tpl[0] + suffix, tpl[1], tpl[2], 0, false, tpl[3]));
+          idx++;
+        }
+        // Place Dragon Ball, Naruto, One Piece right in the MIDDLE (around position 30)
+        free.push(BIG3_ANIME_MIDDLE[0], BIG3_ANIME_MIDDLE[1], BIG3_ANIME_MIDDLE[2]);
+        while (free.length < 65) {
+          const tpl = EXTRA_ANIME_TOPICS[(idx - 6) % EXTRA_ANIME_TOPICS.length];
+          free.push(mkList('a' + idx, tpl[0] + ' — تحدي ' + idx, tpl[1], tpl[2], 0, false, tpl[3]));
+          idx++;
+        }
+        const shop = [];
+        for (let s = 1; s <= 20; s++) {
+          const tpl = EXTRA_ANIME_TOPICS[(s - 1) % EXTRA_ANIME_TOPICS.length];
+          const price = 5 + (s % 3);
+          shop.push(mkList('as' + s, tpl[0] + ' — نسخة المتجر ' + s, tpl[1], tpl[2], price, true, tpl[3]));
+        }
+        return free.concat(shop); // 65 + 20 = 85
+      }
+
+      const EXTRA_SERIES_TOPICS = [
+        ['أفضل 10 مسلسلات في التاريخ', '🎬', 'IMDb', ['بريكنغ باد|Breaking Bad', 'ذا سوبرانوز|The Sopranos', 'ذا واير|The Wire', 'تشرنوبيل|Chernobyl', 'باند أوف براذرز|Band of Brothers', 'صراع العروش|Game of Thrones', 'بيتر كول سول|Better Call Saul', 'دارك|Dark', 'بيكي بلايندرز|Peaky Blinders', 'شيرلوك|Sherlock']],
+        ['أفضل 10 شخصيات Breaking Bad', '🧪', 'IMDb', ['والتر وايت|Walter White|هايزنبيرغ|هايزنبرق|هايزنبرج|Heisenberg', 'جيسي بينكمان|Jesse Pinkman|جيسي', 'سول غودمان|Saul Goodman|سول', 'غاس فرينغ|Gus Fring|غاس', 'مايك إيرمنتراوت|Mike Ehrmantraut|مايك', 'هانك شرادر|Hank Schrader|هانك', 'هيكتور سالامانكا|Hector Salamanca', 'توكو سالامانكا|Tuco', 'تود|Todd', 'باديجر|Badger']],
+        ['أفضل 10 شخصيات صراع العروش', '👑', 'IMDb', ['تيريون لانيستر|Tyrion Lannister|تيريون', 'جون سنو|Jon Snow', 'جايمي لانيستر|Jaime Lannister', 'تايون لانيستر|Tywin Lannister', 'آريا ستارك|Arya Stark', 'نيد ستارك|Ned Stark', 'ساندور كليغين|The Hound', 'ليتل فينغر|Littlefinger', 'فاريس|Varys', 'برون|Bronn']],
+        ['أفضل 10 شخصيات Prison Break', '⛓️', 'IMDb', ['مايكل سكوفيلد|Michael Scofield|سكوفيلد', 'تي باغ|T-Bag', 'لينكولن بوروز|Lincoln Burrows', 'فرناندو سوكري|Sucre', 'أليكس ماهون|Mahone', 'جون أبروزي|John Abruzzi', 'براد بيليك|Brad Bellick', 'بول كيليرمان|Kellerman', 'ويستمورلاند|Westmoreland', 'سي نوت|C-Note']],
+        ['أفضل 10 شخصيات Peaky Blinders', '🎩', 'IMDb', ['توماس شيلبي|Thomas Shelby|تومي شيلبي', 'آرثر شيلبي|Arthur Shelby', 'ألفي سولومونز|Alfie Solomons', 'جون شيلبي|John Shelby', 'أبيراما غولد|Aberama Gold', 'لوكا تشانغريتا|Luca Changretta', 'مايكل غراي|Michael Gray', 'جيريمياه|Jeremiah', 'تشارلي سترونغ|Charlie Strong', 'فين شيلبي|Finn Shelby']],
+        ['أفضل 10 مسلسلات خيال علمي', '🛸', 'Rotten Tomatoes', ['دارك|Dark', 'سترينجر ثينغز|Stranger Things', 'بلاك ميرور|Black Mirror', 'ذا إكسبانس|The Expanse', 'سيفيرانس|Severance', 'ويست وورلد|Westworld', 'دكتور هو|Doctor Who', 'أندور|Andor', 'ذا ماندالوريان|The Mandalorian', 'سايلو|Silo']]
+      ];
+
+      function buildSeriesLists() {
+        const free = [];
+        for (let i = 1; i <= 50; i++) {
+          const tpl = EXTRA_SERIES_TOPICS[(i - 1) % EXTRA_SERIES_TOPICS.length];
+          const suffix = i > 6 ? ' — تحدي ' + i : '';
+          free.push(mkList('s' + i, tpl[0] + suffix, tpl[1], tpl[2], 0, false, tpl[3]));
+        }
+        const shop = [];
+        for (let s = 1; s <= 20; s++) {
+          const tpl = EXTRA_SERIES_TOPICS[(s - 1) % EXTRA_SERIES_TOPICS.length];
+          const price = 5 + (s % 3);
+          shop.push(mkList('ss' + s, tpl[0] + ' — نسخة المتجر ' + s, tpl[1], tpl[2], price, true, tpl[3]));
+        }
+        return free.concat(shop); // 50 + 20 = 70
+      }
+
+      const TOP10_DATA = {
+        games: buildGamesLists(),
+        anime: buildAnimeLists(),
+        series: buildSeriesLists()
+      };
+
+      /* ============================================================
+         3. MIN BARA AL SALFA DATA (8 FREE + 10 LOCKED 30-70 COINS)
+         ============================================================ */
+      const OPEN_OUTSIDER_CATS = {
+        'حيوانات': ['أسد', 'نمر', 'فيل', 'زرافة', 'تمساح', 'بطريق', 'نسر', 'دلفين', 'حوت', 'ذئب', 'ثعلب', 'جمل', 'حصان', 'غزال', 'أرنب', 'قرد', 'باندا', 'كنغر', 'أخطبوط', 'صقر', 'بومة', 'دب', 'فهد', 'طاووس', 'ببغاء', 'سلحفاة', 'قرش'],
+        'ملابس': ['ثوب', 'شماغ', 'غترة', 'بشت', 'قميص', 'بنطال', 'جاكيت', 'معطف', 'حذاء', 'جوارب', 'قبعة', 'وشاح', 'قفازات', 'بدلة', 'عقال', 'حزام', 'ربطة عنق', 'نظارة', 'كاب', 'ساعة يد', 'هودي', 'تيشيرت', 'جينز'],
+        'جماد': ['كرسي', 'طاولة', 'باب', 'نافذة', 'ساعة', 'هاتف', 'حاسوب', 'قلم', 'كتاب', 'مفتاح', 'كوب', 'مرآة', 'سرير', 'سجادة', 'مصباح', 'حقيبة', 'مظلة', 'طائرة', 'قطار', 'سيارة', 'مكيف', 'ثلاجة', 'تلفاز', 'شاحن', 'سماعة', 'كاميرا'],
+        'دول': ['السعودية', 'مصر', 'الإمارات', 'الكويت', 'قطر', 'عُمان', 'البحرين', 'الأردن', 'المغرب', 'تونس', 'الجزائر', 'اليابان', 'فرنسا', 'إيطاليا', 'إسبانيا', 'ألمانيا', 'البرازيل', 'الأرجنتين', 'تركيا', 'كندا', 'بريطانيا', 'أمريكا', 'الصين', 'كوريا الجنوبية', 'سويسرا'],
+        'أكلات': ['كبسة', 'مندي', 'مظبي', 'شاورما', 'بيتزا', 'برغر', 'باستا', 'سوشي', 'فلافل', 'حمص', 'ملوخية', 'كشري', 'منسف', 'مقلوبة', 'كنافة', 'بقلاوة', 'سمبوسة', 'فول', 'تميس', 'جريش', 'عريكة', 'برياني', 'كباب', 'تبولة'],
+        'رياضة': ['كرة القدم', 'كرة السلة', 'التنس', 'السباحة', 'الجري', 'الملاكمة', 'الكاراتيه', 'الجودو', 'كرة الطائرة', 'الغولف', 'الفروسية', 'الرماية', 'التزلج', 'ركوب الدراجات', 'رفع الأثقال', 'تنس الطاولة', 'البولينج', 'البلياردو', 'الشطرنج'],
+        'ألعاب': ['ماينكرافت', 'فورتنايت', 'قراند', 'فيفا', 'كول أوف ديوتي', 'إلدن رينغ', 'ريد ديد', 'ريزدنت إيفل', 'زيلدا', 'ماريو', 'ببجي', 'روبلوكس', 'غاد أوف وور', 'ذا ويتشر', 'سبايدرمان', 'كراش', 'بورتال'],
+        'متنوع': ['قهوة عربية', 'شاي', 'برج خليفة', 'الأهرامات', 'العلا', 'طبيب', 'مهندس', 'طيار', 'مبرمج', 'سفينة', 'صاروخ', 'قمر', 'شمس', 'بحر', 'جبل', 'صحراء', 'غابة', 'مطر']
+      };
+
+      const LOCKED_OUTSIDER_CATS = [
+        { id: 'oc_anime', name: 'أنمي', price: 30, words: ['ون بيس', 'ناروتو', 'دراغون بول', 'هجوم العمالقة', 'القناص', 'بليتش', 'ديث نوت', 'جوجوتسو كايسن', 'قاتل الشياطين', 'كونان', 'هايكيو', 'بلو لوك', 'فينلاند ساغا', 'فريرين', 'مونستر'] },
+        { id: 'oc_clubs', name: 'أندية كرة قدم', price: 35, words: ['الهلال', 'النصر', 'الاتحاد', 'الأهلي', 'ريال مدريد', 'برشلونة', 'مانشستر سيتي', 'ليفربول', 'بايرن ميونخ', 'باريس سان جيرمان', 'أرسنال', 'ميلان', 'إنتر ميلان', 'يوفنتوس', 'تشيلسي'] },
+        { id: 'oc_cars', name: 'سيارات', price: 40, words: ['تويوتا', 'مرسيدس', 'بي إم دبليو', 'لكزس', 'بورش', 'فيراري', 'فورد', 'نيسان', 'هوندا', 'هيونداي', 'كيا', 'أودي', 'تسلا', 'جيب', 'شيفروليه'] },
+        { id: 'oc_tech', name: 'تقنية', price: 45, words: ['معالج', 'شاشة', 'لوحة مفاتيح', 'فأرة', 'راوتر', 'ذكاء اصطناعي', 'سماعة', 'شاحن', 'بطارية', 'طابعة', 'روبوت', 'ساعة ذكية', 'كاميرا', 'ميكروفون', 'قرص صلب'] },
+        { id: 'oc_movies', name: 'أفلام', price: 50, words: ['إنترستيلار', 'إنسبشن', 'فارس الظلام', 'الأب الروحي', 'تايتانيك', 'أفاتار', 'الأسد الملك', 'قصة لعبة', 'ماتريكس', 'المصارع', 'سيد الخواتم', 'هاري بوتر', 'سبايدرمان', 'جوكر', 'أوبنهايمر'] },
+        { id: 'oc_places', name: 'أماكن سياحية', price: 55, words: ['العلا', 'الدرعية', 'الأهرامات', 'برج خليفة', 'البتراء', 'برج إيفل', 'الكولوسيوم', 'تاج محل', 'سور الصين', 'جبل فوجي', 'جزر المالديف', 'إسطنبول', 'مراكش', 'لندن', 'باريس'] },
+        { id: 'oc_fruits', name: 'فواكه وخضار', price: 58, words: ['تفاح', 'موز', 'برتقال', 'مانجو', 'فراولة', 'عنب', 'بطيخ', 'رمان', 'تمر', 'تين', 'خيار', 'طماطم', 'جزر', 'بطاطس', 'بصل', 'ثوم', 'خس', 'فلفل', 'ليمون', 'أناناس'] },
+        { id: 'oc_drinks', name: 'مشروبات', price: 62, words: ['قهوة عربية', 'شاي', 'إسبريسو', 'لاتيه', 'كابتشينو', 'عصير برتقال', 'عصير مانجو', 'ليمون نعناع', 'موكا', 'شوكولاتة ساخنة', 'كرك', 'لبن', 'حليب', 'ماتشا', 'موهيتو'] },
+        { id: 'oc_jobs', name: 'مهن', price: 66, words: ['طبيب', 'مهندس', 'معلم', 'طيار', 'محامي', 'مبرمج', 'محاسب', 'صيدلي', 'صحفي', 'مصور', 'طباخ', 'نجار', 'كهربائي', 'سائق', 'رجل إطفاء', 'ضابط'] },
+        { id: 'oc_space', name: 'الفضاء والفلك', price: 70, words: ['الشمس', 'القمر', 'المريخ', 'المشتري', 'زحل', 'الأرض', 'الزهرة', 'عطارد', 'أورانوس', 'نبتون', 'درب التبانة', 'ثقب أسود', 'نيزك', 'مذنب', 'صاروخ فضائي'] }
+      ];
+
+      /* ============================================================
+         4. TRIVIA BANK (كرة القدم، السياحة، التاريخ، معلومات عامة)
+         ============================================================ */
+      const TRIVIA_BANK = {
+        football: [
+          { q: 'من هو الهداف التاريخي لكأس العالم؟', opts: ['ميروسلاف كلوزه', 'رونالدو الظاهرة', 'بيليه', 'ميسي'], ans: 0 },
+          { q: 'أي منتخب فاز بكأس العالم 2022؟', opts: ['فرنسا', 'الأرجنتين', 'البرازيل', 'إسبانيا'], ans: 1 },
+          { q: 'كم عدد لاعبي الفريق الواحد داخل الملعب؟', opts: ['10', '11', '12', '9'], ans: 1 },
+          { q: 'ما النادي الأكثر تتويجاً بدوري أبطال أوروبا؟', opts: ['برشلونة', 'ميلان', 'ريال مدريد', 'بايرن ميونخ'], ans: 2 },
+          { q: 'أي دولة استضافت أول بطولة لكأس العالم عام 1930؟', opts: ['الأوروغواي', 'البرازيل', 'إيطاليا', 'فرنسا'], ans: 0 },
+          { q: 'كم مرة فاز المنتخب البرازيلي بكأس العالم؟', opts: ['4', '5', '6', '3'], ans: 1 },
+          { q: 'من هو اللاعب الأكثر فوزاً بالكرة الذهبية؟', opts: ['كريستيانو رونالدو', 'ليونيل ميسي', 'يوهان كرويف', 'زين الدين زيدان'], ans: 1 },
+          { q: 'ما اسم ملعب نادي ريال مدريد؟', opts: ['كامب نو', 'سانتياغو برنابيو', 'أولد ترافورد', 'سان سيرو'], ans: 1 },
+          { q: 'أي منتخب فاز بكأس أمم أوروبا 2024؟', opts: ['إنجلترا', 'فرنسا', 'إسبانيا', 'ألمانيا'], ans: 2 },
+          { q: 'كم مدة الشوط الواحد في مباراة كرة القدم؟', opts: ['40 دقيقة', '45 دقيقة', '50 دقيقة', '30 دقيقة'], ans: 1 },
+          { q: 'ما النادي السعودي الأكثر تتويجاً بدوري أبطال آسيا؟', opts: ['الاتحاد', 'النصر', 'الهلال', 'الأهلي'], ans: 2 },
+          { q: 'من هو الهداف التاريخي لدوري أبطال أوروبا؟', opts: ['ليونيل ميسي', 'روبرت ليفاندوفسكي', 'كريستيانو رونالدو', 'كريم بنزيما'], ans: 2 },
+          { q: 'أي منتخب عربي وصل إلى نصف نهائي كأس العالم 2022؟', opts: ['السعودية', 'تونس', 'المغرب', 'مصر'], ans: 2 },
+          { q: 'ما اسم ملعب نادي ليفربول؟', opts: ['أنفيلد', 'ستامفورد بريدج', 'الإمارات', 'الاتحاد'], ans: 0 },
+          { q: 'من هو اللاعب الملقب بالظاهرة؟', opts: ['رونالدينيو', 'رونالدو البرازيلي', 'نيمار', 'كاكا'], ans: 1 },
+          { q: 'كم عدد البطاقات الصفراء التي تؤدي إلى طرد اللاعب؟', opts: ['1', '2', '3', '4'], ans: 1 },
+          { q: 'أي نادٍ إنجليزي يُلقب بالشياطين الحمر؟', opts: ['ليفربول', 'أرسنال', 'مانشستر يونايتد', 'تشيلسي'], ans: 2 },
+          { q: 'في أي عام فاز منتخب إيطاليا بآخر كأس عالم له؟', opts: ['1998', '2006', '2010', '2014'], ans: 1 },
+          { q: 'من هو المدرب الذي قاد إسبانيا للفوز بكأس العالم 2010؟', opts: ['لويس إنريكي', 'بيب غوارديولا', 'فيسنتي ديل بوسكي', 'لويس أراغونيس'], ans: 2 },
+          { q: 'ما اسم البطولة الأوروبية الثانية للأندية بعد دوري الأبطال؟', opts: ['الدوري الأوروبي', 'كأس السوبر', 'كأس الإنتركونتيننتال', 'كأس الكؤوس'], ans: 0 },
+          { q: 'أي لاعب سجل هدف اليد الشهير في كأس العالم 1986؟', opts: ['بيليه', 'دييغو مارادونا', 'باتيستوتا', 'روماريو'], ans: 1 },
+          { q: 'ما النادي الإيطالي الأكثر تتويجاً بالدوري الإيطالي؟', opts: ['ميلان', 'إنتر ميلان', 'يوفنتوس', 'نابولي'], ans: 2 },
+          { q: 'من هو أول لاعب عربي يفوز بجائزة هداف الدوري الإنجليزي؟', opts: ['رياض محرز', 'محمد صلاح', 'أشرف حكيمي', 'عمر مرموش'], ans: 1 },
+          { q: 'كم مسافة ركلة الجزاء عن خط المرمى؟', opts: ['9 أمتار', '11 متراً', '13 متراً', '15 متراً'], ans: 1 },
+          { q: 'أي منتخب فاز بكأس آسيا 2023؟', opts: ['اليابان', 'الأردن', 'قطر', 'كوريا الجنوبية'], ans: 2 },
+          { q: 'ما اسم ملعب نادي برشلونة التاريخي؟', opts: ['ميستايا', 'كامب نو', 'سان ماميس', 'واندا ميتروبوليتانو'], ans: 1 },
+          { q: 'من هو الحارس الإيطالي الأسطوري الذي لعب ليوفنتوس؟', opts: ['مانويل نوير', 'إيكر كاسياس', 'جانلويجي بوفون', 'بيتر تشيك'], ans: 2 },
+          { q: 'أي نادٍ ألماني يُعرف بلقب البافاري؟', opts: ['بوروسيا دورتموند', 'بايرن ميونخ', 'لايبزيغ', 'باير ليفركوزن'], ans: 1 },
+          { q: 'من سجل هاتريك في نهائي كأس العالم 2022؟', opts: ['ليونيل ميسي', 'كيليان مبابي', 'أنخيل دي ماريا', 'أوليفييه جيرو'], ans: 1 },
+          { q: 'أي منتخب فاز بكأس العالم 2018؟', opts: ['كرواتيا', 'فرنسا', 'بلجيكا', 'إنجلترا'], ans: 1 },
+          { q: 'ما هو لقب منتخب الأرجنتين؟', opts: ['السيليساو', 'التانغو', 'لاروخا', 'الأزوري'], ans: 1 },
+          { q: 'ما هو لقب منتخب إيطاليا؟', opts: ['الأزوري', 'المانشافت', 'الديوك', 'الطواحين'], ans: 0 },
+          { q: 'أي لاعب فاز بالكرة الذهبية عام 2022؟', opts: ['كريم بنزيما', 'لوكا مودريتش', 'إيرلينغ هالاند', 'فينيسيوس جونيور'], ans: 0 },
+          { q: 'كم عدد التبديلات المسموح بها حالياً في المباريات الرسمية؟', opts: ['3', '4', '5', '6'], ans: 2 },
+          { q: 'في أي دولة تأسس نادي أياكس أمستردام؟', opts: ['بلجيكا', 'هولندا', 'ألمانيا', 'النمسا'], ans: 1 },
+          { q: 'من هو الهداف التاريخي لمنتخب البرتغال؟', opts: ['لويس فيغو', 'أوزيبيو', 'كريستيانو رونالدو', 'برونو فيرنانديز'], ans: 2 },
+          { q: 'أي نادٍ إنجليزي فاز بالدوري الإنجليزي موسم 2015-2016 في مفاجأة تاريخية؟', opts: ['توتنهام', 'ليستر سيتي', 'أرسنال', 'إيفرتون'], ans: 1 },
+          { q: 'ما اسم الجائزة التي تُمنح لأفضل هدف في العام من الفيفا؟', opts: ['جائزة ياشين', 'جائزة بوشكاش', 'جائزة كوبا', 'الحذاء الذهبي'], ans: 1 },
+          { q: 'أي منتخب فاز بكأس أمم أفريقيا 2023؟', opts: ['نيجيريا', 'ساحل العاج', 'السنغال', 'مصر'], ans: 1 },
+          { q: 'من هو اللاعب الذي ارتدى الرقم 14 مع أرسنال ويُعد هدافه التاريخي؟', opts: ['دينيس بيركامب', 'تييري هنري', 'روبن فان بيرسي', 'باتريك فييرا'], ans: 1 },
+          { q: 'أي نادٍ فاز بدوري أبطال أوروبا موسم 2022-2023 لأول مرة في تاريخه؟', opts: ['باريس سان جيرمان', 'مانشستر سيتي', 'أرسنال', 'توتنهام'], ans: 1 },
+          { q: 'ما اسم الكأس التي تجمع بطل دوري الأبطال وبطل الدوري الأوروبي؟', opts: ['كأس السوبر الأوروبي', 'كأس العالم للأندية', 'كأس الاتحاد', 'درع المجتمع'], ans: 0 }
+        ],
+        tourism: [
+          { q: 'أين تقع مدينة البتراء الأثرية؟', opts: ['مصر', 'الأردن', 'المغرب', 'عُمان'], ans: 1 },
+          { q: 'أين تقع محافظة العلا السياحية؟', opts: ['السعودية', 'تونس', 'الإمارات', 'لبنان'], ans: 0 },
+          { q: 'ما عاصمة اليابان؟', opts: ['كيوتو', 'أوساكا', 'طوكيو', 'ناغويا'], ans: 2 },
+          { q: 'في أي دولة يقع برج إيفل؟', opts: ['إيطاليا', 'إسبانيا', 'فرنسا', 'ألمانيا'], ans: 2 },
+          { q: 'في أي مدينة يقع برج خليفة؟', opts: ['أبوظبي', 'دبي', 'الشارقة', 'الدوحة'], ans: 1 },
+          { q: 'أين يقع معلم تاج محل الشهير؟', opts: ['باكستان', 'الهند', 'إندونيسيا', 'تايلاند'], ans: 1 },
+          { q: 'في أي دولة تقع مدينة البندقية (فينيسيا)؟', opts: ['إسبانيا', 'اليونان', 'إيطاليا', 'كرواتيا'], ans: 2 },
+          { q: 'ما هي عاصمة المملكة المغربية؟', opts: ['الدار البيضاء', 'مراكش', 'الرباط', 'فاس'], ans: 2 },
+          { q: 'أين تقع جزيرة سانتوريني الشهيرة ببيوتها البيضاء؟', opts: ['إيطاليا', 'اليونان', 'تركيا', 'قبرص'], ans: 1 },
+          { q: 'في أي قارة تقع مدينة ماتشو بيتشو الأثرية؟', opts: ['آسيا', 'أفريقيا', 'أمريكا الجنوبية', 'أوروبا'], ans: 2 },
+          { q: 'ما هي عاصمة سويسرا؟', opts: ['زيورخ', 'جنيف', 'برن', 'بازل'], ans: 2 },
+          { q: 'في أي مدينة تقع ساعة بيغ بن؟', opts: ['باريس', 'لندن', 'نيويورك', 'مدريد'], ans: 1 },
+          { q: 'أين تقع قلعة الحمراء التاريخية؟', opts: ['قرطبة', 'غرناطة', 'إشبيلية', 'طليطلة'], ans: 1 },
+          { q: 'ما هي عاصمة تركيا؟', opts: ['إسطنبول', 'أنقرة', 'إزمير', 'أنطاليا'], ans: 1 },
+          { q: 'في أي دولة يقع تمثال الحرية؟', opts: ['كندا', 'الولايات المتحدة', 'فرنسا', 'بريطانيا'], ans: 1 },
+          { q: 'أين يقع مدرج الكولوسيوم الشهير؟', opts: ['أثينا', 'روما', 'ميلانو', 'نابولي'], ans: 1 },
+          { q: 'ما هي أكبر دولة في العالم من حيث المساحة؟', opts: ['كندا', 'الصين', 'روسيا', 'أمريكا'], ans: 2 },
+          { q: 'في أي دولة تقع جزر بالي السياحية؟', opts: ['ماليزيا', 'إندونيسيا', 'الفلبين', 'تايلاند'], ans: 1 },
+          { q: 'ما هي عاصمة أستراليا؟', opts: ['سيدني', 'ملبورن', 'كانبرا', 'بريزبن'], ans: 2 },
+          { q: 'أين يقع جبل فوجي الشهير؟', opts: ['كوريا الجنوبية', 'الصين', 'اليابان', 'نيبال'], ans: 2 },
+          { q: 'في أي مدينة سعودية يقع حي الطريف التاريخي؟', opts: ['جدة', 'الدرعية', 'أبها', 'تبوك'], ans: 1 },
+          { q: 'ما هو أطول نهر في العالم تقريباً؟', opts: ['الفرات', 'النيل', 'الدانوب', 'المسيسيبي'], ans: 1 },
+          { q: 'في أي دولة يقع البحر الميت من جهة الشرق؟', opts: ['مصر', 'الأردن', 'لبنان', 'سوريا'], ans: 1 },
+          { q: 'ما هي عاصمة النمسا؟', opts: ['سالزبورغ', 'فيينا', 'إنسبروك', 'غراتس'], ans: 1 },
+          { q: 'أين تقع شلالات نياغارا؟', opts: ['بين أمريكا وكندا', 'في البرازيل', 'في سويسرا', 'في النرويج'], ans: 0 },
+          { q: 'في أي دولة تقع مدينة كيب تاون؟', opts: ['كينيا', 'جنوب أفريقيا', 'تنزانيا', 'نيجيريا'], ans: 1 },
+          { q: 'ما هي عاصمة كوريا الجنوبية؟', opts: ['بوسان', 'سيول', 'إنتشون', 'دايغو'], ans: 1 },
+          { q: 'أين يقع متحف اللوفر الشهير؟', opts: ['لندن', 'مدريد', 'باريس', 'روما'], ans: 2 },
+          { q: 'في أي دولة يقع برج بيزا المائل؟', opts: ['فرنسا', 'إيطاليا', 'إسبانيا', 'البرتغال'], ans: 1 },
+          { q: 'ما هي عاصمة سلطنة عُمان؟', opts: ['صلالة', 'مسقط', 'نزوى', 'صحار'], ans: 1 },
+          { q: 'أين تقع جزر المالديف؟', opts: ['المحيط الأطلسي', 'المحيط الهندي', 'البحر المتوسط', 'المحيط الهادئ'], ans: 1 },
+          { q: 'ما هي عاصمة البرازيل؟', opts: ['ريو دي جانيرو', 'ساو باولو', 'برازيليا', 'سلفادور'], ans: 2 },
+          { q: 'في أي دولة تقع مدينة إسطنبول؟', opts: ['اليونان', 'تركيا', 'بلغاريا', 'جورجيا'], ans: 1 },
+          { q: 'أين تقع دار أوبرا سيدني؟', opts: ['نيوزيلندا', 'أستراليا', 'كندا', 'بريطانيا'], ans: 1 },
+          { q: 'ما هي عاصمة كندا؟', opts: ['تورونتو', 'فانكوفر', 'أوتاوا', 'مونتريال'], ans: 2 },
+          { q: 'في أي دولة تقع مدينة براغ؟', opts: ['بولندا', 'التشيك', 'المجر', 'سلوفاكيا'], ans: 1 },
+          { q: 'أين يقع مضيق جبل طارق؟', opts: ['بين إسبانيا والمغرب', 'بين إيطاليا وتونس', 'بين اليمن وجيبوتي', 'بين تركيا واليونان'], ans: 0 },
+          { q: 'ما هي عاصمة البرتغال؟', opts: ['بورتو', 'لشبونة', 'فارو', 'براغا'], ans: 1 },
+          { q: 'في أي دولة تقع أهرامات تشيتشن إيتزا؟', opts: ['بيرو', 'المكسيك', 'تشيلي', 'كولومبيا'], ans: 1 },
+          { q: 'ما هي عاصمة ماليزيا؟', opts: ['بينانغ', 'كوالالمبور', 'جوهور', 'ملقا'], ans: 1 },
+          { q: 'أين تقع مدينة جرش الأثرية؟', opts: ['الأردن', 'سوريا', 'تونس', 'ليبيا'], ans: 0 }
+        ],
+        history: [
+          { q: 'في أي عام تأسست جامعة القرويين تقريباً؟', opts: ['859م', '1200م', '1500م', '610م'], ans: 0 },
+          { q: 'من هو مؤسس علم الجبر؟', opts: ['الخوارزمي', 'ابن الهيثم', 'الرازي', 'البيروني'], ans: 0 },
+          { q: 'أين تقع أهرامات الجيزة؟', opts: ['السودان', 'مصر', 'العراق', 'ليبيا'], ans: 1 },
+          { q: 'من هو مؤلف كتاب المناظر في البصريات؟', opts: ['ابن سينا', 'ابن الهيثم', 'الفارابي', 'الكندي'], ans: 1 },
+          { q: 'من هو مؤسس الدولة السعودية الأولى؟', opts: ['الإمام محمد بن سعود', 'الملك عبدالعزيز', 'الإمام تركي بن عبدالله', 'الإمام فيصل'], ans: 0 },
+          { q: 'في أي عام تم توحيد المملكة العربية السعودية؟', opts: ['1920م', '1932م', '1945م', '1918م'], ans: 1 },
+          { q: 'من هو القائد المسلم الذي حرر القدس عام 1187م؟', opts: ['خالد بن الوليد', 'صلاح الدين الأيوبي', 'طارق بن زياد', 'سيف الدين قطز'], ans: 1 },
+          { q: 'ما هي عاصمة الدولة العباسية الأولى التي بناها أبو جعفر المنصور؟', opts: ['دمشق', 'بغداد', 'القاهرة', 'قرطبة'], ans: 1 },
+          { q: 'من هو الطبيب المسلم مؤلف كتاب «القانون في الطب»؟', opts: ['ابن سينا', 'الزهراوي', 'ابن النفيس', 'جابر بن حيان'], ans: 0 },
+          { q: 'من هو مكتشف الدورة الدموية الصغرى؟', opts: ['ابن سينا', 'ابن النفيس', 'الرازي', 'ابن رشد'], ans: 1 },
+          { q: 'في أي عام هبط الإنسان لأول مرة على سطح القمر؟', opts: ['1965م', '1969م', '1972م', '1959م'], ans: 1 },
+          { q: 'من هو أول إنسان سار على سطح القمر؟', opts: ['يوري غاغارين', 'نيل أرمسترونغ', 'باز ألدرين', 'مايكل كولينز'], ans: 1 },
+          { q: 'ما هي الحضارة التي بنت حدائق بابل المعلقة؟', opts: ['الفرعونية', 'البابلية', 'الإغريقية', 'الرومانية'], ans: 1 },
+          { q: 'من هو الرحالة المغربي الشهير صاحب كتاب «تحفة النظار»؟', opts: ['ابن خلدون', 'ابن بطوطة', 'الإدريسي', 'المسعودي'], ans: 1 },
+          { q: 'من هو مؤسس علم الاجتماع ومؤلف «المقدمة»؟', opts: ['ابن خلدون', 'الفارابي', 'الطبري', 'ابن كثير'], ans: 0 },
+          { q: 'في أي عام انتهت الحرب العالمية الثانية؟', opts: ['1939م', '1942م', '1945م', '1950م'], ans: 2 },
+          { q: 'في أي عام بدأت الحرب العالمية الأولى؟', opts: ['1910م', '1914م', '1918م', '1922م'], ans: 1 },
+          { q: 'من هو مخترع المطبعة الحديثة في أوروبا؟', opts: ['توماس إديسون', 'يوهانس غوتنبرغ', 'غاليليو', 'نيوتن'], ans: 1 },
+          { q: 'ما هي عاصمة الدولة الأموية؟', opts: ['الكوفة', 'دمشق', 'بغداد', 'المدينة المنورة'], ans: 1 },
+          { q: 'من هو العالم المسلم الملقب بأبي الكيمياء؟', opts: ['جابر بن حيان', 'ابن الهيثم', 'الخوارزمي', 'البيروني'], ans: 0 },
+          { q: 'في أي معركة انتصر المسلمون على المغول عام 1260م؟', opts: ['حطين', 'عين جالوت', 'القادسية', 'اليرموك'], ans: 1 },
+          { q: 'من هو القائد الذي فتح الأندلس عام 711م؟', opts: ['عمرو بن العاص', 'طارق بن زياد', 'قتيبة بن مسلم', 'سعد بن أبي وقاص'], ans: 1 },
+          { q: 'ما اسم السفينة الشهيرة التي غرقت عام 1912م؟', opts: ['لوسيتانيا', 'تيتانيك', 'أولمبيك', 'بريتانيك'], ans: 1 },
+          { q: 'من هو مخترع الهاتف؟', opts: ['نيكولا تسلا', 'ألكسندر غراهام بيل', 'ماركوني', 'أينشتاين'], ans: 1 },
+          { q: 'أي حضارة قديمة استخدمت الكتابة الهيروغليفية؟', opts: ['السومرية', 'المصرية القديمة', 'الفينيقية', 'الصينية'], ans: 1 },
+          { q: 'أي حضارة قديمة ابتكرت الكتابة المسمارية؟', opts: ['السومرية', 'اليونانية', 'الهندية', 'المايا'], ans: 0 },
+          { q: 'من هو القائد المسلم الذي لُقّب بسيف الله المسلول؟', opts: ['عمر بن الخطاب', 'خالد بن الوليد', 'علي بن أبي طالب', 'أبو عبيدة بن الجراح'], ans: 1 },
+          { q: 'في أي عام سقط جدار برلين؟', opts: ['1979م', '1985م', '1989م', '1993م'], ans: 2 },
+          { q: 'من هو مؤسس مدينة القيروان؟', opts: ['عقبة بن نافع', 'عمرو بن العاص', 'موسى بن نصير', 'حسان بن النعمان'], ans: 0 },
+          { q: 'ما هو الاسم القديم لمدينة إسطنبول؟', opts: ['قرطاجة', 'القسطنطينية', 'أنطاكية', 'الإسكندرية'], ans: 1 },
+          { q: 'من هو العالم الذي وضع قوانين الحركة والجاذبية؟', opts: ['ألبرت أينشتاين', 'إسحاق نيوتن', 'مايكل فاراداي', 'أرخميدس'], ans: 1 },
+          { q: 'في أي عام تم افتتاح قناة السويس للملاحة؟', opts: ['1850م', '1869م', '1890م', '1905م'], ans: 1 },
+          { q: 'من هو أول خليفة في الإسلام؟', opts: ['عمر بن الخطاب', 'أبو بكر الصديق', 'عثمان بن عفان', 'علي بن أبي طالب'], ans: 1 },
+          { q: 'من هو الجراح الأندلسي الشهير مؤلف كتاب «التصريف»؟', opts: ['أبو القاسم الزهراوي', 'ابن رشد', 'ابن طفيل', 'ابن باجة'], ans: 0 },
+          { q: 'في أي دولة تأسست إمبراطورية الإنكا؟', opts: ['المكسيك', 'بيرو', 'البرازيل', 'الأرجنتين'], ans: 1 },
+          { q: 'من هو أول إنسان صعد إلى الفضاء؟', opts: ['نيل أرمسترونغ', 'يوري غاغارين', 'جون غلين', 'آلان شيبارد'], ans: 1 },
+          { q: 'في أي عام تأسست منظمة الأمم المتحدة؟', opts: ['1919م', '1939م', '1945م', '1955م'], ans: 2 },
+          { q: 'ما اسم المكتبة التاريخية الشهيرة التي أسسها المأمون في بغداد؟', opts: ['دار السلام', 'بيت الحكمة', 'مكتبة قرطبة', 'دار العلوم'], ans: 1 },
+          { q: 'من هو الرسام الإيطالي الذي رسم لوحة الموناليزا؟', opts: ['مايكل أنجلو', 'ليوناردو دا فينشي', 'رافائيل', 'بيكاسو'], ans: 1 },
+          { q: 'في أي عام اكتشف ألكسندر فليمنغ البنسلين؟', opts: ['1918م', '1928م', '1938م', '1948م'], ans: 1 },
+          { q: 'من هو مؤسس الدولة السعودية الثالثة؟', opts: ['الملك عبدالعزيز آل سعود', 'الإمام فيصل بن تركي', 'الإمام عبدالله بن سعود', 'الملك سعود'], ans: 0 }
+        ],
+        general: [
+          { q: 'ما هو أكبر كوكب في المجموعة الشمسية؟', opts: ['المريخ', 'المشتري', 'زحل', 'الأرض'], ans: 1 },
+          { q: 'كم عدد قارات العالم؟', opts: ['5', '6', '7', '8'], ans: 2 },
+          { q: 'ما هو أسرع حيوان بري؟', opts: ['الأسد', 'الفهد', 'الغزال', 'الحصان'], ans: 1 },
+          { q: 'ما هو العنصر الكيميائي الذي رمزه O؟', opts: ['الذهب', 'الأكسجين', 'الحديد', 'الهيدروجين'], ans: 1 },
+          { q: 'ما هو أقرب كوكب إلى الشمس؟', opts: ['الزهرة', 'عطارد', 'المريخ', 'الأرض'], ans: 1 },
+          { q: 'كم عدد عظام جسم الإنسان البالغ تقريباً؟', opts: ['186', '206', '226', '250'], ans: 1 },
+          { q: 'ما هو أكبر محيط في العالم؟', opts: ['الأطلسي', 'الهندي', 'الهادئ', 'المتجمد الشمالي'], ans: 2 },
+          { q: 'ما هو الغاز الأكثر وفرة في الغلاف الجوي للأرض؟', opts: ['الأكسجين', 'النيتروجين', 'ثاني أكسيد الكربون', 'الأرجون'], ans: 1 },
+          { q: 'كم عدد قلوب الأخطبوط؟', opts: ['1', '2', '3', '4'], ans: 2 },
+          { q: 'ما هي وحدة قياس شدة التيار الكهربائي؟', opts: ['الفولت', 'الأمبير', 'الأوم', 'الواط'], ans: 1 },
+          { q: 'ما هو أكبر حيوان على وجه الأرض؟', opts: ['الفيل الأفريقي', 'الحوت الأزرق', 'القرش الأبيض', 'الزرافة'], ans: 1 },
+          { q: 'ما هو الرمز الكيميائي للذهب؟', opts: ['Ag', 'Au', 'Fe', 'Cu'], ans: 1 },
+          { q: 'كم عدد ألوان قوس قزح؟', opts: ['5', '6', '7', '8'], ans: 2 },
+          { q: 'ما هو الكوكب المعروف بالكوكب الأحمر؟', opts: ['الزهرة', 'المريخ', 'زحل', 'عطارد'], ans: 1 },
+          { q: 'ما هو العضو المسؤول عن ضخ الدم في جسم الإنسان؟', opts: ['الرئتان', 'القلب', 'الكبد', 'الكلى'], ans: 1 },
+          { q: 'كم عدد أسنان الإنسان البالغ الطبيعية؟', opts: ['28', '30', '32', '34'], ans: 2 },
+          { q: 'ما هي المادة الأشد صلابة في الطبيعة؟', opts: ['الحديد', 'الألماس', 'التيتانيوم', 'الكوارتز'], ans: 1 },
+          { q: 'ما هو الطائر الذي لا يستطيع الطيران ولكنه سباح ماهر؟', opts: ['النعامة', 'البطريق', 'الطاووس', 'البومة'], ans: 1 },
+          { q: 'كم عدد ساعات اليوم الواحد؟', opts: ['12', '24', '36', '48'], ans: 1 },
+          { q: 'ما هو الفيتامين الذي ينتجه الجسم عند التعرض لأشعة الشمس؟', opts: ['فيتامين A', 'فيتامين C', 'فيتامين D', 'فيتامين K'], ans: 2 },
+          { q: 'ما هي درجة غليان الماء النقي عند مستوى سطح البحر؟', opts: ['80 مئوية', '90 مئوية', '100 مئوية', '120 مئوية'], ans: 2 },
+          { q: 'كم عدد أضلاع الشكل السداسي؟', opts: ['5', '6', '7', '8'], ans: 1 },
+          { q: 'ما هو الكوكب الذي يتميز بحلقات واضحة وكبيرة حوله؟', opts: ['المريخ', 'زحل', 'عطارد', 'الزهرة'], ans: 1 },
+          { q: 'ما هو المعدن السائل في درجة حرارة الغرفة؟', opts: ['الرصاص', 'الزئبق', 'الألمنيوم', 'النحاس'], ans: 1 },
+          { q: 'كم عدد الكواكب في المجموعة الشمسية؟', opts: ['7', '8', '9', '10'], ans: 1 },
+          { q: 'ما هي أكبر صحراء حارة في العالم؟', opts: ['صحراء غوبي', 'الصحراء الكبرى', 'صحراء أتاكاما', 'صحراء كالاهاري'], ans: 1 },
+          { q: 'ما هو الحيوان الذي يُلقب بسفينة الصحراء؟', opts: ['الحصان', 'الجمل', 'الغزال', 'الضب'], ans: 1 },
+          { q: 'كم عدد دقائق الساعة الواحدة؟', opts: ['30', '45', '60', '90'], ans: 2 },
+          { q: 'ما هو الرمز الكيميائي للماء؟', opts: ['CO2', 'H2O', 'O2', 'NaCl'], ans: 1 },
+          { q: 'أي لغة تُعد الأكثر تحدثاً في العالم من حيث عدد المتحدثين الأصليين؟', opts: ['الإنجليزية', 'الصينية الماندرين', 'الإسبانية', 'العربية'], ans: 1 },
+          { q: 'ما هو أكبر عضو في جسم الإنسان؟', opts: ['الكبد', 'الجلد', 'الدماغ', 'الرئتان'], ans: 1 },
+          { q: 'كم عدد أرجل العنكبوت؟', opts: ['6', '8', '10', '12'], ans: 1 },
+          { q: 'ما هو الصوت الذي يصدره الأسد؟', opts: ['صهيل', 'زئير', 'عواء', 'نباح'], ans: 1 },
+          { q: 'ما هي وحدة قياس القوة في الفيزياء؟', opts: ['الجول', 'النيوتن', 'الباسكال', 'الهرتز'], ans: 1 },
+          { q: 'ما هو الحيوان الثديي الوحيد القادر على الطيران الحقيقي؟', opts: ['السنجاب الطائر', 'الخفاش', 'البطريق', 'الكنغر'], ans: 1 },
+          { q: 'كم يوماً في السنة الكبيسة؟', opts: ['364', '365', '366', '367'], ans: 2 },
+          { q: 'ما هو أطول جبل في العالم فوق مستوى سطح البحر؟', opts: ['كليمنجارو', 'إيفرست', 'مون بلان', 'فوجي'], ans: 1 },
+          { q: 'ما هي فصيلة الدم التي تُعرف بالمانح العام؟', opts: ['AB+', 'O-', 'A+', 'B-'], ans: 1 },
+          { q: 'ما هو العلم الذي يدرس النجوم والكواكب؟', opts: ['الجيولوجيا', 'علم الفلك', 'علم الأحياء', 'الكيمياء'], ans: 1 },
+          { q: 'كم عدد الحروف في اللغة العربية؟', opts: ['26', '28', '29', '30'], ans: 1 },
+          { q: 'ما هو الحيوان الذي ينام وإحدى عينيه مفتوحة؟', opts: ['الدلفين', 'الأسد', 'الفيل', 'الزرافة'], ans: 0 },
+          { q: 'ما هو الكوكب الأشد حرارة في المجموعة الشمسية؟', opts: ['عطارد', 'الزهرة', 'المريخ', 'المشتري'], ans: 1 }
+        ]
+      };
+
+      /* ============================================================
+         5. THEMES & AVATARS
+         ============================================================ */
+      const NEON_THEMES = [
+        { id: 'th_cyan', name: 'نيون سماوي (الأساسي)', desc: 'الثيم الافتراضي المتوهج', price: 0, bg: '#060913', c1: '#22d3ee', c2: '#6366f1', c3: '#ec4899', logoBg: '#0c1428', l
